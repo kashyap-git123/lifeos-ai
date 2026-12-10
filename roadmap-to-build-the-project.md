@@ -1,0 +1,208 @@
+Phase 1: Environment Setup
+[x] Install Java 21 and Maven
+[x] Install Python and pip
+[x] Install Node.js and npm
+[x] Install Git and VS Code
+[x] Install Docker Desktop and configure WSL2
+[ ] Install Postman
+[ ] Verify all tool versions
+
+Phase 2: Project Initialization
+[x] Create GitHub repository
+[x] Clone repository into VS Code
+[x] Create frontend, backend-java and ai-engine-python folders
+[x] Create database, deployment and monitoring folders
+[x] Configure .gitignore and README
+[x] Make initial Git commit
+
+Phase 3: System Architecture and Database Design
+[x] Define functional and non-functional requirements
+[x] Create C4 context diagram
+[x] Create C4 container diagram
+[x] Create component diagram
+[x] Create deployment diagram
+[x] Design database ERD
+[x] Define REST API contracts
+[x] Document architecture decisions
+
+Phase 4: Java Spring Boot Backend
+[x] Create Spring Boot application
+[x] Configure Maven dependencies
+[ ] Create modular package structure
+[x] Configure PostgreSQL connectivity
+[ ] Implement entities and repositories
+[ ] Implement service and controller layers
+[ ] Add validation and exception handling
+[ ] Write JUnit and Mockito tests
+[ ] Verify APIs using Postman
+
+Phase 5: Python AI Backend
+[ ] Create Python virtual environment
+[ ] Install FastAPI and dependencies
+[ ] Create modular Python structure
+[ ] Implement Pydantic schemas
+[ ] Create health and readiness endpoints
+[ ] Create AI API endpoints
+[ ] Add Pytest tests
+[ ] Test Java-to-Python communication
+
+Phase 6: Frontend and Database Integration
+[ ] Create Next.js application
+[ ] Configure TypeScript and Tailwind
+[ ] Build responsive dashboard
+[ ] Create login and registration pages
+[ ] Create API integration layer
+[ ] Connect frontend to Spring Boot
+[ ] Configure PostgreSQL and pgvector
+[ ] Configure database migrations
+
+Phase 7: Authentication and Task Management
+[ ] Implement registration and login
+[ ] Implement password hashing
+[ ] Implement JWT authentication
+[ ] Implement role-based access control
+[ ] Implement user-level data isolation
+[ ] Implement task CRUD APIs
+[ ] Build task management UI
+[ ] Add pagination and filtering
+[ ] Write integration tests
+
+Phase 8: LLM Engineering and Intelligent Planner
+[ ] Install Ollama
+[ ] Download and test a small local LLM
+[ ] Learn tokenization and context windows
+[ ] Implement model gateway
+[ ] Implement prompt templates
+[ ] Implement structured outputs
+[ ] Extract tasks from natural language
+[ ] Implement priority suggestions
+[ ] Generate daily schedules
+[ ] Evaluate planner results
+
+Phase 9: Personal Knowledge Brain and Advanced RAG
+[ ] Implement PDF, DOCX and TXT upload
+[ ] Implement document parsing
+[ ] Implement text cleaning and chunking
+[ ] Generate embeddings
+[ ] Store vectors in pgvector
+[ ] Implement semantic search
+[ ] Implement BM25 keyword search
+[ ] Implement hybrid retrieval
+[ ] Implement reranking
+[ ] Generate cited answers
+[ ] Evaluate RAG quality
+[ ] Implement multi-hop RAG experiment
+
+Phase 10: Personal AI Memory
+[ ] Store conversation history
+[ ] Implement short-term memory
+[ ] Implement long-term memory
+[ ] Implement semantic memory
+[ ] Implement episodic memory
+[ ] Implement automatic memory extraction
+[ ] Implement memory retrieval
+[ ] Implement memory updates and deletion
+[ ] Test user memory isolation
+
+Phase 11: AI Agents and Research Assistant
+[ ] Learn LangGraph state and nodes
+[ ] Build first agent workflow
+[ ] Implement tool/function calling
+[ ] Implement task agent
+[ ] Implement knowledge agent
+[ ] Implement research agent
+[ ] Implement supervisor-worker workflow
+[ ] Implement human approval
+[ ] Implement checkpoints and retries
+[ ] Implement agent execution history
+[ ] Explore MCP integrations
+
+Phase 12: Traditional Machine Learning
+[ ] Create productivity dataset
+[ ] Perform data cleaning with Pandas
+[ ] Perform feature engineering
+[ ] Train classification model
+[ ] Train regression model
+[ ] Experiment with clustering
+[ ] Evaluate model performance
+[ ] Implement SHAP explanations
+[ ] Expose predictions through FastAPI
+
+Phase 13: Fine-tuning and Multimodal AI
+[ ] Study transformer and attention fundamentals
+[ ] Prepare fine-tuning dataset
+[ ] Run small LoRA experiment
+[ ] Compare baseline and fine-tuned model
+[ ] Implement speech-to-text
+[ ] Implement OCR
+[ ] Implement image understanding
+[ ] Implement meeting transcription and summaries
+[ ] Document experiment results
+
+Phase 14: AI Evaluation and Observability
+[ ] Create AI evaluation datasets
+[ ] Implement RAG evaluation
+[ ] Implement agent workflow tests
+[ ] Integrate RAGAS and DeepEval
+[ ] Integrate Langfuse
+[ ] Track model latency and tokens
+[ ] Benchmark different models
+[ ] Track retrieval quality
+[ ] Build evaluation dashboard
+[ ] Create regression tests
+
+Phase 15: Application Testing and Security
+[ ] Complete Java unit tests
+[ ] Complete Python unit tests
+[ ] Add integration tests with Testcontainers
+[ ] Add frontend tests with Playwright
+[ ] Implement API rate limiting
+[ ] Implement secure document access
+[ ] Implement prompt injection defenses
+[ ] Implement tool permission checks
+[ ] Add audit logging
+[ ] Perform vulnerability scanning
+[ ] Perform load testing
+
+Phase 16: Docker, CI/CD and Free Deployment
+[ ] Create frontend Dockerfile
+[ ] Create Java Dockerfile
+[ ] Create Python Dockerfile
+[ ] Create Docker Compose configuration
+[ ] Configure Docker networks and volumes
+[ ] Configure Nginx reverse proxy
+[ ] Create GitHub Actions CI pipelines
+[ ] Integrate Trivy scans
+[ ] Create deployment scripts
+[ ] Implement backup and rollback
+[ ] Configure Cloudflare Quick Tunnel
+[ ] Verify public demo access
+
+Phase 17: Microservices and Advanced DevOps
+[ ] Define service boundaries
+[ ] Extract a selected service
+[ ] Implement service-to-service communication
+[ ] Experiment with Kafka
+[ ] Implement idempotency and retries
+[ ] Implement circuit breakers
+[ ] Explore database-per-service
+[ ] Implement distributed tracing
+[ ] Run Kubernetes with Kind or Minikube
+[ ] Create Helm charts
+[ ] Experiment with OpenTofu
+[ ] Explore GitOps with Argo CD
+
+Phase 18: Portfolio and Interview Preparation
+[ ] Finalize GitHub README
+[ ] Publish architecture diagrams
+[ ] Document APIs and database design
+[ ] Document architecture decisions
+[ ] Create deployment guide
+[ ] Create AI evaluation benchmark report
+[ ] Capture application screenshots
+[ ] Record project demo video
+[ ] Write resume project description
+[ ] Prepare Java and system design questions
+[ ] Prepare AI engineering interview explanations
+
+Overall: 22/171 tasks completed
