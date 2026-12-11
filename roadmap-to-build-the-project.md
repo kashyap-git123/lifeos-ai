@@ -80,18 +80,18 @@ Phase 8: LLM Engineering and Intelligent Planner
 [x] Evaluate planner outputs using repeatable contract metrics
 
 Phase 9: Personal Knowledge Brain and Advanced RAG
-[x] Implement PDF, DOCX and TXT upload
-[x] Implement document parsing
-[x] Implement text cleaning and chunking
-[x] Generate embeddings
-[x] Store vectors in pgvector
-[x] Implement semantic search
-[x] Implement BM25 keyword search
-[x] Implement hybrid retrieval
-[x] Implement reranking
-[x] Generate cited answers
-[x] Evaluate RAG quality
-[x] Implement multi-hop RAG experiment
+[ ] Implement PDF, DOCX and TXT upload
+[ ] Implement document parsing
+[ ] Implement text cleaning and chunking
+[ ] Generate embeddings
+[ ] Store vectors in pgvector
+[ ] Implement semantic search
+[ ] Implement BM25 keyword search
+[ ] Implement hybrid retrieval
+[ ] Implement reranking
+[ ] Generate cited answers
+[ ] Evaluate RAG quality
+[ ] Implement multi-hop RAG experiment
 
 Phase 10: Personal AI Memory
 [ ] Store conversation history
@@ -205,4 +205,4 @@ Phase 18: Portfolio and Interview Preparation
 [ ] Prepare Java and system design questions
 [ ] Prepare AI engineering interview explanations
 
-Overall: 73/171 tasks completed (Phase 7: 9/9; Phase 8: 8/10 implementation tasks; Phase 9: 13/13. Local Ollama/model setup and runtime verification remain workstation tasks; Phase 4 Postman verification remains pending).
+Overall: 60/171 tasks completed (Phase 7 implementation: 9/9; Phase 8 implementation: 8/10; Ollama installation/model download remain workstation verification tasks; Phase 4 Postman verification remains pending).
