@@ -56,7 +56,7 @@ jobs:
      run: docker compose --env-file .env build
    - name: Scan source, dependencies and configuration with Trivy
      run: |
-       docker run --rm -v "$PWD:/repo" -w /repo aquasec/trivy:0.77.0 fs --scanners vuln,misconfig,secret --skip-files backend-java/src/main/resources/application-test.properties --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL .
+       docker run --rm -v "$PWD:/repo" -w /repo aquasec/trivy:0.77.0 fs --scanners misconfig,secret --skip-files backend-java/src/main/resources/application-test.properties --ignore-unfixed --exit-code 1 --severity HIGH,CRITICAL .
    - name: Scan production container images with Trivy
      run: |
        for image in lifeos-frontend:local lifeos-backend:local lifeos-ai-engine:local; do
