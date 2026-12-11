@@ -6,11 +6,12 @@ from fastapi import HTTPException
 from lifeos_ai.core.database import connection
 from lifeos_ai.services.document_parser import extract_text, chunk_text
 from lifeos_ai.services.embeddings import embed
-from lifeos_ai.services.model_gateway import chat_json
+from lifeos_ai.services.model_gateway import chat_json\nfrom lifeos_ai.services.input_security import validate_document_upload, wrap_untrusted_content
 
 def ingest_document(user_id: int, filename: str, content_type: str, raw: bytes) -> dict:
-    if user_id <= 0 or not raw or len(raw) > 20 * 1024 * 1024:
-        raise HTTPException(413, "File must be between 1 byte and 20 MB")
+    if user_id <= 0:
+        raise HTTPException(422, "Invalid user")
+    filename, content_type = validate_document_upload(filename, content_type, raw)
     text = extract_text(filename, raw)
     chunks = chunk_text(text)
     digest = hashlib.sha256(raw).hexdigest()

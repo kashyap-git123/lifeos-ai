@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from lifeos_ai.core.config import get_settings
 from lifeos_ai.core.database import connection
 from lifeos_ai.services.knowledge import retrieve
-from lifeos_ai.services.model_gateway import chat_json
+from lifeos_ai.services.model_gateway import chat_json\nfrom lifeos_ai.services.input_security import validate_tool_call, wrap_untrusted_content
 
 class AgentState(TypedDict, total=False):
     user_id: int
@@ -60,7 +60,7 @@ def _supervisor(state: AgentState) -> dict[str, Any]:
         calls = chat_json(prompt, system="You are a cautious workflow supervisor. Return JSON only.")
         raw = calls.get("toolCalls", [])
         allowed = {x["name"] for x in _tool_catalog()}
-        valid = [x for x in raw if isinstance(x, dict) and x.get("name") in allowed and isinstance(x.get("arguments", {}), dict)]
+        valid = [safe for x in raw if (safe := validate_tool_call(x)) is not None and safe["name"] in allowed]
     except Exception:
         lowered = text.lower()
         name = "propose_tasks" if kind == "TASK" or any(w in lowered for w in ("task", "todo", "action item")) else (
@@ -78,7 +78,11 @@ def _execute_tool(state: AgentState) -> dict[str, Any]:
     results: list[dict[str, Any]] = []
     actions: list[dict[str, Any]] = []
     for call in state.get("tool_calls", []):
-        name, args = call.get("name"), call.get("arguments", {})
+        safe_call = validate_tool_call(call)
+        if safe_call is None:
+            results.append({"tool": "rejected", "error": "Tool name or arguments failed the allow-list schema."})
+            continue
+        name, args = safe_call["name"], safe_call["arguments"]
         try:
             if name == "propose_tasks":
                 prompt = ("Convert the request into at most 8 actionable tasks. Return JSON {tasks:[{title,description,priority,dueDate}]}. "

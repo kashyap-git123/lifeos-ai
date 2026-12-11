@@ -3,7 +3,7 @@ import re
 from fastapi import HTTPException
 from lifeos_ai.core.database import connection
 from lifeos_ai.services.embeddings import embed
-from lifeos_ai.services.model_gateway import chat_json
+from lifeos_ai.services.model_gateway import chat_json\nfrom lifeos_ai.services.input_security import wrap_untrusted_content
 SENSITIVE=re.compile(r"(password|passphrase|secret key|api key|access token|credit card|bank account|social security)",re.I)
 
 def create_conversation(user_id:int,title:str)->dict:
