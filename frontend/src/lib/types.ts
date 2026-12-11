@@ -16,3 +16,5 @@ export type KnowledgeAnswer = {answer:string;citations:Array<{source?:string;doc
 export type Conversation = {id:number;title:string;createdAt:string;updatedAt:string};
 export type ChatMessage = {id:number;role:"USER"|"ASSISTANT"|"SYSTEM";content:string;createdAt:string};
 export type Memory = {id:number;memoryType:"SHORT_TERM"|"LONG_TERM"|"SEMANTIC"|"EPISODIC";content:string;category?:string|null;confidence:number;createdAt?:string;updatedAt?:string};
+export type AgentRun = {runId:string;agentType:string;status:string;input?:string;result?:Record<string,unknown>;createdAt:string;updatedAt?:string};
+export type AgentRunResult = {runId:string;status:string;agentType:string;result:Record<string,unknown>;requiresApproval:boolean;createdAt:string};
