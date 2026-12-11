@@ -11,3 +11,5 @@ export type TaskInterpretation = { suggestions: TaskSuggestion[]; requiresConfir
 export type PlannerPlanRequest = { text:string; planningDate:string; availableMinutes:number; timezone:string; tasks?:Array<{id?:string;title:string;description?:string|null;priority:TaskPriority;dueAt?:string|null;estimatedMinutes:number;status?:"TODO"|"IN_PROGRESS"}> };
 export type PlannedTask = { sourceTaskId?:string|null; title:string; description?:string|null; priority:TaskPriority; dueAt?:string|null; estimatedMinutes:number; startAt?:string|null; endAt?:string|null; rationale:string };
 export type PlannerPlanResponse = { model:string; provider:string; generatedAt:string; estimatedInputTokens:number; tasks:PlannedTask[]; summary:string; requiresConfirmation:boolean; warnings:string[] };
+export type KnowledgeDocument = {id:number;filename:string;contentType:string;fileSize:number;status:string;chunkCount:number;createdAt:string};
+export type KnowledgeAnswer = {answer:string;citations:Array<{source?:string;documentId:number;filename:string;chunkIndex:number;excerpt:string}>;requiresConfirmation:boolean;retrievalCount:number};
