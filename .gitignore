@@ -25,3 +25,9 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local deployment state
+.env
+backups/
+*.dump
+*.backup

@@ -64,3 +64,9 @@ lifeos-ai/
 │   └── adr/
 ├── README.md
 └── .gitignore
+
+## Docker and local deployment
+
+Copy `.env.example` to `.env`, replace every secret placeholder, then run `./scripts/deploy.ps1` on Windows or `bash scripts/deploy.sh` on Linux/macOS. The stack uses Docker Compose, PostgreSQL/pgvector, local Ollama, Python AI, Spring Boot, Next.js and Nginx. Only loopback-bound Nginx (default 8088) and PostgreSQL administration (default 5434) are published.
+
+See [deployment/README.md](deployment/README.md) for model downloads, backups, restore, rollback, CI and temporary Cloudflare Quick Tunnel instructions. Never commit `.env`.
