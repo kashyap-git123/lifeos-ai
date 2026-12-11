@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     planner_timezone: str = "UTC"
     planner_workday_start: str = "09:00"
     planner_workday_end: str = "17:00"
+    agent_checkpoint_path: str = "./data/agent-checkpoints.sqlite3"
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
