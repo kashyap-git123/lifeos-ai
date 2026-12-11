@@ -12,7 +12,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     const message = payload && typeof payload === "object" && "message" in payload && payload.message
       ? payload.message : payload && typeof payload === "object" && "detail" in payload && payload.detail
-        ? payload.detail : \`Request failed (\${response.status}).\`;
+        ? payload.detail : "Request failed (" + response.status + ").";
     throw new ApiError(String(message), response.status);
   }
   if (payload && typeof payload === "object" && "data" in payload) return payload.data as T;
@@ -24,6 +24,6 @@ export const api = {
   login: (email: string, password: string) => request<AuthSession>("/api/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   register: (fullName: string, email: string, password: string) => request<UserSummary>("/api/v1/auth/register", { method: "POST", body: JSON.stringify({ fullName, email, password }) }),
   logout: () => request<{ success: boolean }>("/api/v1/auth/logout", { method: "POST" }),
-  tasks: (page = 0, size = 10) => request<PageResponse<Task>>(\`/api/v1/tasks?\${new URLSearchParams({ page: String(page), size: String(size) })}\`),
+  tasks: (page = 0, size = 10) => request<PageResponse<Task>>("/api/v1/tasks?" + new URLSearchParams({ page: String(page), size: String(size) })),
   interpretTask: (text: string) => request<TaskInterpretation>("/api/v1/ai/task-interpretations", { method: "POST", body: JSON.stringify({ text }) })
 };

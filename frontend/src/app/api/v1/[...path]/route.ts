@@ -13,11 +13,11 @@ async function proxy(request: NextRequest, context: RouteContext) {
     response.headers.set("Cache-Control", "no-store");
     return response;
   }
-  const url = \`\${backendUrl}/api/v1/\${endpoint}\${request.nextUrl.search}\`;
+  const url = backendUrl + "/api/v1/" + endpoint + request.nextUrl.search;
   const headers = new Headers();
   for (const name of allowedHeaders) { const value = request.headers.get(name); if (value) headers.set(name, value); }
   const token = request.cookies.get("lifeos_access_token")?.value;
-  if (token) headers.set("authorization", \`Bearer \${token}\`);
+  if (token) headers.set("authorization", "Bearer " + token);
   try {
     const upstream = await fetch(url, { method: request.method, headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer(),

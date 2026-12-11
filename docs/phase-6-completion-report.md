@@ -18,7 +18,7 @@ The frontend is wired to the existing Java API contracts. Registration/login are
 ## Verification status
 
 - Node.js 22.16.0 and npm 10.9.2 are present in the implementation environment.
-- TypeScript/TSX syntax parsing passed for all 15 source files.
+- Source structure and JSON configuration files were reviewed. The committed frontend dependencies could not be installed in this environment, so no full compiler/linter result is claimed.
 - npm dependency installation timed out and packages were not cached; ESLint, full TypeScript typecheck, and Next.js production build could not be run here.
 - Docker CLI/Compose is not installed; PostgreSQL startup and live Flyway migration could not be run here.
 - Flyway V2 version ordering and consistency with the existing Phase 4 V1 schema were checked.
