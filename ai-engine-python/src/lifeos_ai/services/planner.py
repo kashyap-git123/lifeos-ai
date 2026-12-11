@@ -16,9 +16,8 @@ def _fallback_schedule(request:PlannerRequest,settings:Settings)->PlannerRespons
   return task.due_at.replace(tzinfo=zone) if task.due_at.tzinfo is None else task.due_at.astimezone(zone)
  ordered=sorted(request.tasks,key=lambda t:(due_key(t),-{"URGENT":4,"HIGH":3,"MEDIUM":2,"LOW":1}[t.priority.value]));output=[];warnings=[];remaining=request.available_minutes
  for task in ordered:
-  duration=min(task.estimated_minutes,remaining)
-  if duration<task.estimated_minutes:warnings.append(f"Not enough available time to schedule all of: {task.title}")
-  if duration<=0:continue
+  duration=task.estimated_minutes
+  if duration>remaining:warnings.append(f"Not enough available time to schedule: {task.title}");continue
   if cursor+timedelta(minutes=duration)>end_day:warnings.append(f"Task falls outside the configured work window: {task.title}");continue
   finish=cursor+timedelta(minutes=duration);output.append(PlannedTask(sourceTaskId=task.id,title=task.title,description=task.description,priority=task.priority,dueAt=task.due_at,estimatedMinutes=duration,startAt=cursor,endAt=finish,rationale="Scheduled by due date and priority using the deterministic local fallback."));cursor=finish+timedelta(minutes=10);remaining-=duration
  if request.text:warnings.append("Natural-language task extraction requires the local LLM; this fallback schedules only the supplied tasks.")
