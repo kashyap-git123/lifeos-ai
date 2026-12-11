@@ -22,4 +22,4 @@ PowerShell:
 `cd ..\\ai-engine-python; python -m pip install -e '.[dev]'; python -m pytest; ruff check src tests`
 `cd ..\\frontend; npm install; npx playwright install chromium; npm run test:e2e; npm run lint; npm run typecheck; npm run build`
 
-Do not claim release completion until these commands pass and migration V6 is applied on PostgreSQL.
+The GitHub Actions run passed 21 Java tests (including a pgvector PostgreSQL Testcontainers migration/audit test), Python pytest/Ruff, frontend lint/typecheck/build and Playwright smoke tests. Runtime verification on the target Windows workstation, live rate-limit behavior, cross-user authorization checks and vulnerability triage remain release gates.

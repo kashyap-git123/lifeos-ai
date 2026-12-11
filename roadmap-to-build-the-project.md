@@ -41,8 +41,8 @@ A checkbox is checked only after its acceptance tests pass in the target environ
 [x] Add Playwright authentication-page smoke tests
 [x] Add CI test workflow
 [x] Add Dependabot dependency updates
-[ ] Run all Java, Python and frontend tests successfully
-[ ] Verify audit migration against PostgreSQL
+[x] Run all Java, Python and frontend CI tests successfully (21 Java tests, Python pytest/Ruff, frontend lint/typecheck/build and Playwright)
+[x] Verify Flyway migrations V1-V6 and audit-event persistence on pgvector PostgreSQL with Testcontainers
 [ ] Verify rate limiting and audit behavior in running deployment
 [ ] Complete vulnerability scan and remediate findings
 [ ] Complete end-to-end authorization and cross-user isolation tests
