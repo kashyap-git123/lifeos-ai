@@ -2,7 +2,7 @@
 
 ## Roadmap completion: 8/8 implementation tasks
 
-1. **Next.js application:** Next.js App Router project created under \`frontend/\`.
+1. **Next.js application:** Next.js App Router project created under `frontend/`.
 2. **TypeScript and Tailwind:** strict TypeScript configuration and Tailwind CSS v4 configured.
 3. **Responsive dashboard:** responsive workspace shell, navigation, backend status, task summary, and AI capability roadmap cards.
 4. **Login and registration pages:** validated forms created against the Java API contract; registration validation follows the Phase 7 password policy.
