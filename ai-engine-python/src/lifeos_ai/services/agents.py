@@ -68,11 +68,11 @@ def _supervisor(state: AgentState) -> dict[str, Any]:
             "research_synthesis" if kind in ("RESEARCH", "SUPERVISOR") else "knowledge_search")
         valid = [{"name":name,"arguments":{"items":text[:4000]} if name=="propose_tasks" else {"question" if name=="research_synthesis" else "query":text[:2000],"limit":6}}]
     if kind == "TASK":
-        valid = [x for x in valid if x["name"] == "propose_tasks"] or [{"name":"propose_tasks","arguments":{"items":text}}]
+        valid = [x for x in valid if x["name"] == "propose_tasks"] or [{"name":"propose_tasks","arguments":{"items":text[:4000]}}]
     elif kind == "KNOWLEDGE":
-        valid = [x for x in valid if x["name"] == "knowledge_search"] or [{"name":"knowledge_search","arguments":{"query":text,"limit":6}}]
+        valid = [x for x in valid if x["name"] == "knowledge_search"] or [{"name":"knowledge_search","arguments":{"query":text[:2000],"limit":6}}]
     elif kind == "RESEARCH":
-        valid = [x for x in valid if x["name"] == "research_synthesis"] or [{"name":"research_synthesis","arguments":{"question":text,"limit":6}}]
+        valid = [x for x in valid if x["name"] == "research_synthesis"] or [{"name":"research_synthesis","arguments":{"question":text[:2000],"limit":6}}]
     return {"tool_calls": valid[:4]}
 
 def _execute_tool(state: AgentState) -> dict[str, Any]:

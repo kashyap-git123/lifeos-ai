@@ -9,7 +9,7 @@ public final class DocumentUploadValidator {
   if(file==null||file.isEmpty())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Select a non-empty document.");
   if(file.getSize()>MAX_BYTES)throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE,"Document exceeds the 20 MB limit.");
   String original=file.getOriginalFilename();if(original==null)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"A file name is required.");
-  String name=original.replace('\\\\','/');if(name.contains("..")||name.contains("/")||!SAFE.matcher(name).matches())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"The document file name is not safe.");
+  String name=original.replace((char)92,'/');if(name.contains("..")||name.contains("/")||!SAFE.matcher(name).matches())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"The document file name is not safe.");
   String lower=name.toLowerCase(Locale.ROOT);byte[] bytes=file.getBytes();String mime=file.getContentType()==null?"application/octet-stream":file.getContentType().split(";",2)[0].trim().toLowerCase(Locale.ROOT);
   if(lower.endsWith(".pdf")){
    if(!mime.equals("application/pdf")&&!mime.equals("application/octet-stream"))throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE,"PDF MIME type does not match extension.");
