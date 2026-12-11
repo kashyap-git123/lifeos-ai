@@ -34,8 +34,8 @@ def ingest_document(user_id: int, filename: str, content_type: str, raw: bytes) 
 
 def list_documents(user_id: int) -> list[dict]:
     with connection() as conn:
-        rows=conn.execute("""SELECT id,original_filename AS filename,content_type AS "contentType",file_size AS "fileSize",
-          status,chunk_count AS "chunkCount",created_at AS "createdAt" FROM documents WHERE user_id=%s ORDER BY created_at DESC""",(user_id,)).fetchall()
+        rows=conn.execute("""SELECT id,original_filename AS filename,content_type AS contentType,file_size AS fileSize,
+          status,chunk_count AS chunkCount,created_at AS createdAt FROM documents WHERE user_id=%s ORDER BY created_at DESC""",(user_id,)).fetchall()
     return [dict(row) for row in rows]
 
 def delete_document(user_id: int, document_id: int) -> None:
@@ -59,7 +59,7 @@ def retrieve(user_id: int, query: str, limit: int = 6) -> list[dict]:
     tokenized=[r["content"].lower().split() for r in lexical]
     bm25=BM25Okapi(tokenized) if tokenized else None
     scores=bm25.get_scores(query.lower().split()) if bm25 else []
-    lexical_rank={row["chunkId"]:rank for rank,(index,row) in enumerate(sorted(enumerate(lexical),key=lambda pair:scores[pair[0]],reverse=True)[:limit*4])} if lexical else {}
+    lexical_rank={r["chunkId"]:i for i,r in enumerate(sorted(lexical,key=lambda r:scores[lexical.index(r)],reverse=True)[:limit*4])} if lexical else {}
     merged={}
     for rank,row in enumerate(semantic):
         item=dict(row); item["semanticRank"]=rank+1; merged[item["chunkId"]]=item
