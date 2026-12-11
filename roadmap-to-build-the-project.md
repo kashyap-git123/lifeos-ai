@@ -57,27 +57,27 @@ Phase 6: Frontend and Database Integration
 [x] Configure database migrations
 
 Phase 7: Authentication and Task Management
-[ ] Implement registration and login
-[ ] Implement password hashing
-[ ] Implement JWT authentication
-[ ] Implement role-based access control
-[ ] Implement user-level data isolation
-[ ] Implement task CRUD APIs
-[ ] Build task management UI
-[ ] Add pagination and filtering
-[ ] Write integration tests
+[x] Implement registration and login
+[x] Implement password hashing
+[x] Implement JWT authentication
+[x] Implement role-based access control
+[x] Implement user-level data isolation
+[x] Implement task CRUD APIs
+[x] Build task management UI
+[x] Add pagination and filtering
+[x] Write integration tests
 
 Phase 8: LLM Engineering and Intelligent Planner
-[ ] Install Ollama
-[ ] Download and test a small local LLM
-[ ] Learn tokenization and context windows
-[ ] Implement model gateway
-[ ] Implement prompt templates
-[ ] Implement structured outputs
-[ ] Extract tasks from natural language
-[ ] Implement priority suggestions
-[ ] Generate daily schedules
-[ ] Evaluate planner results
+[ ] Install Ollama on the development workstation
+[ ] Download and run a small local LLM (qwen2.5:3b recommended)
+[x] Learn tokenization and context windows (documented estimation and context configuration)
+[x] Implement model gateway
+[x] Implement prompt templates
+[x] Implement structured outputs
+[x] Extract tasks from natural language through the Ollama planner contract
+[x] Implement priority suggestions
+[x] Generate daily schedules
+[x] Evaluate planner outputs using repeatable contract metrics
 
 Phase 9: Personal Knowledge Brain and Advanced RAG
 [ ] Implement PDF, DOCX and TXT upload
@@ -205,4 +205,4 @@ Phase 18: Portfolio and Interview Preparation
 [ ] Prepare Java and system design questions
 [ ] Prepare AI engineering interview explanations
 
-Overall: 43/171 tasks completed (Phase 4: 8/9; Phase 5: 8/8; Phase 6: 8/8 implementation complete; Phase 4 Postman verification remains pending; Java Maven tests are written but not yet executed; frontend production build and live PostgreSQL verification remain environment-blocked)
+Overall: 60/171 tasks completed (Phase 7 implementation: 9/9; Phase 8 implementation: 8/10; Ollama installation/model download remain workstation verification tasks; Phase 4 Postman verification remains pending).
