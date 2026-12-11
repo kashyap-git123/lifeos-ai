@@ -7,7 +7,7 @@
 - Document upload validation in Java and Python: safe basename, extension/MIME allowlist, 20 MB limit, file signatures, UTF-8 text, DOCX archive bounds and macro rejection.
 - Prompt-injection boundaries: retrieved documents, transcripts and recalled memory are treated as untrusted data. Heuristic signals are advisory only.
 - Agent tool calls use an explicit allowlist, strict per-tool argument schemas and bounded limits.
-- Java unit tests, Python security tests and Playwright authentication-page smoke tests.
+- Java unit tests plus a PostgreSQL Testcontainers audit-persistence test, Python security tests and Playwright authentication-page smoke tests.
 - GitHub Actions CI and Dependabot dependency updates.
 
 ## Operational constraints
