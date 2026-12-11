@@ -38,3 +38,7 @@ def create_app() -> FastAPI:
     def root() -> dict[str, str]:
         return {"service": settings.service_name, "status": "UP"}
     return app
+
+
+# ASGI entrypoint used by Uvicorn and the production container.
+app = create_app()
