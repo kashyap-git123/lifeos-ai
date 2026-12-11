@@ -3,9 +3,8 @@ import org.springframework.context.annotation.Bean;import org.springframework.co
 @Configuration @EnableMethodSecurity public class SecurityConfiguration {
  @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder(12);}
  @Bean InMemoryWindowLimiter inMemoryWindowLimiter(){return new InMemoryWindowLimiter();}
- @Bean RateLimitFilter rateLimitFilter(InMemoryWindowLimiter limiter){return new RateLimitFilter(limiter,120,10);}
- @Bean AuditLogFilter auditLogFilter(AuditEventService audit){return new AuditLogFilter(audit);}
- @Bean SecurityFilterChain securityFilterChain(HttpSecurity http,JwtAuthenticationFilter jwtFilter,RateLimitFilter rateLimitFilter,AuditLogFilter auditLogFilter)throws Exception{
+ @Bean SecurityFilterChain securityFilterChain(HttpSecurity http,JwtAuthenticationFilter jwtFilter,InMemoryWindowLimiter limiter,AuditEventService audit)throws Exception{
+  RateLimitFilter rateLimitFilter=new RateLimitFilter(limiter,120,10);AuditLogFilter auditLogFilter=new AuditLogFilter(audit);
   return http.csrf(csrf->csrf.disable()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
    .authorizeHttpRequests(a->a.requestMatchers("/actuator/health","/api/v1/auth/register","/api/v1/auth/login").permitAll()
     .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().requestMatchers("/api/v1/admin/**").hasRole("ADMIN").anyRequest().authenticated())

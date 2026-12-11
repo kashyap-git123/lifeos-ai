@@ -8,7 +8,8 @@ from pathlib import Path
 import httpx
 from fastapi import HTTPException
 from lifeos_ai.core.config import get_settings
-from lifeos_ai.services.model_gateway import chat_json\nfrom lifeos_ai.services.input_security import wrap_untrusted_content
+from lifeos_ai.services.model_gateway import chat_json
+from lifeos_ai.services.input_security import wrap_untrusted_content
 
 AUDIO_TYPES = {"audio/wav", "audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/webm", "audio/flac", "audio/ogg"}
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/bmp", "image/tiff"}
