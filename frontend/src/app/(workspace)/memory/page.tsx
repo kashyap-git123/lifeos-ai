@@ -7,6 +7,7 @@ import type {Conversation,ChatMessage,Memory} from "@/lib/types";
 export default function MemoryPage(){
  const [conversations,setConversations]=useState<Conversation[]>([]),[memories,setMemories]=useState<Memory[]>([]),[active,setActive]=useState<number|null>(null),[messages,setMessages]=useState<ChatMessage[]>([]),[draft,setDraft]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const refresh=useCallback(async()=>{try{const [c,m]=await Promise.all([api.listConversations(),api.listMemories()]);setConversations(c.conversations);setMemories(m.memories)}catch(e){setError(e instanceof Error?e.message:"Unable to load memory.")}},[]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- async loader updates state after its request settles.
  useEffect(()=>{void refresh()},[refresh]);
  async function open(id:number){setActive(id);try{const data=await api.getConversation(id);setMessages(data.messages)}catch(e){setError(e instanceof Error?e.message:"Unable to load conversation.")}}
  async function create(){setBusy(true);try{const c=await api.createConversation("New conversation");await refresh();await open(c.id)}catch(e){setError(e instanceof Error?e.message:"Unable to create conversation.")}finally{setBusy(false)}}
