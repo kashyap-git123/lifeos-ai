@@ -13,3 +13,6 @@ export type PlannedTask = { sourceTaskId?:string|null; title:string; description
 export type PlannerPlanResponse = { model:string; provider:string; generatedAt:string; estimatedInputTokens:number; tasks:PlannedTask[]; summary:string; requiresConfirmation:boolean; warnings:string[] };
 export type KnowledgeDocument = {id:number;filename:string;contentType:string;fileSize:number;status:string;chunkCount:number;createdAt:string};
 export type KnowledgeAnswer = {answer:string;citations:Array<{source?:string;documentId:number;filename:string;chunkIndex:number;excerpt:string}>;requiresConfirmation:boolean;retrievalCount:number};
+export type Conversation = {id:number;title:string;createdAt:string;updatedAt:string};
+export type ChatMessage = {id:number;role:"USER"|"ASSISTANT"|"SYSTEM";content:string;createdAt:string};
+export type Memory = {id:number;memoryType:"SHORT_TERM"|"LONG_TERM"|"SEMANTIC"|"EPISODIC";content:string;category?:string|null;confidence:number;createdAt?:string;updatedAt?:string};
