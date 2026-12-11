@@ -6,6 +6,7 @@ import type {KnowledgeDocument,KnowledgeAnswer} from "@/lib/types";
 export default function KnowledgePage(){
  const [docs,setDocs]=useState<KnowledgeDocument[]>([]),[file,setFile]=useState<File|null>(null),[question,setQuestion]=useState(""),[answer,setAnswer]=useState<KnowledgeAnswer|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{try{const result=await api.listKnowledgeDocuments();setDocs(result.documents)}catch(e){setError(e instanceof Error?e.message:"Unable to load documents.")}},[]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- async loader updates state after its request settles.
  useEffect(()=>{void load()},[load]);
  async function upload(){if(!file)return;setBusy(true);setError("");setNotice("");try{const result=await api.uploadKnowledgeDocument(file);setNotice("Indexed "+result.chunkCount+" text chunks.");setFile(null);await load()}catch(e){setError(e instanceof ApiError?e.message:"Upload failed. Check the local services.")}finally{setBusy(false)}}
  async function ask(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setAnswer(null);try{setAnswer(await api.askKnowledge(question))}catch(e){setError(e instanceof Error?e.message:"Knowledge search failed.")}finally{setBusy(false)}}

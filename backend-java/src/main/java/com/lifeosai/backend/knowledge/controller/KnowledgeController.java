@@ -1,6 +1,7 @@
 package com.lifeosai.backend.knowledge.controller;
 import com.lifeosai.backend.common.response.ApiResponse;
 import com.lifeosai.backend.knowledge.service.KnowledgeClient;
+import com.lifeosai.backend.knowledge.service.DocumentUploadValidator;
 import com.lifeosai.backend.user.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -14,8 +15,7 @@ public class KnowledgeController {
  public KnowledgeController(KnowledgeClient client,UserRepository users){this.client=client;this.users=users;}
  private Long userId(Principal p){if(p==null)throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);return users.findByEmailIgnoreCase(p.getName()).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED)).getId();}
  @PostMapping("/documents") public ApiResponse<Object> upload(Principal p,@RequestParam("file") MultipartFile file)throws Exception{
-  if(file.isEmpty()||file.getSize()>20L*1024*1024)throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE,"File must be between 1 byte and 20 MB");
-  String name=Objects.requireNonNullElse(file.getOriginalFilename(),"upload.txt");
+  String name=DocumentUploadValidator.validate(file);
   if(!(name.toLowerCase().endsWith(".pdf")||name.toLowerCase().endsWith(".docx")||name.toLowerCase().endsWith(".txt")))throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE,"Only PDF, DOCX and TXT are supported");
   Map<String,Object> body=new LinkedHashMap<>();body.put("userContext",Map.of("userId",userId(p)));body.put("filename",name);body.put("contentType",Objects.requireNonNullElse(file.getContentType(),"application/octet-stream"));body.put("contentBase64",Base64.getEncoder().encodeToString(file.getBytes()));
   return ApiResponse.success("Document uploaded and indexed",client.post("/internal/v1/knowledge/documents",body));

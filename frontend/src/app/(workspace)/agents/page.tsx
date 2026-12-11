@@ -6,6 +6,7 @@ import type {AgentRun} from "@/lib/types";
 export default function AgentsPage(){
  const [kind,setKind]=useState("SUPERVISOR"),[input,setInput]=useState(""),[runs,setRuns]=useState<AgentRun[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const load=useCallback(async()=>{try{setRuns((await api.agentRuns()).runs)}catch(e){setError(e instanceof Error?e.message:"Unable to load agent history.")}},[]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- async loader updates state after its request settles.
  useEffect(()=>{void load()},[load]);
  async function start(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{await api.runAgent(kind,input);setInput("");await load()}catch(e){setError(e instanceof Error?e.message:"Agent workflow failed.")}finally{setBusy(false)}}
  async function decide(id:string,approved:boolean){setBusy(true);try{await api.approveAgentRun(id,approved);await load()}catch(e){setError(e instanceof Error?e.message:"Approval failed.")}finally{setBusy(false)}}
