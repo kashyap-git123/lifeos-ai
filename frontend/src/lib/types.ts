@@ -18,3 +18,6 @@ export type ChatMessage = {id:number;role:"USER"|"ASSISTANT"|"SYSTEM";content:st
 export type Memory = {id:number;memoryType:"SHORT_TERM"|"LONG_TERM"|"SEMANTIC"|"EPISODIC";content:string;category?:string|null;confidence:number;createdAt?:string;updatedAt?:string};
 export type AgentRun = {runId:string;agentType:string;status:string;input?:string;result?:Record<string,unknown>;createdAt:string;updatedAt?:string};
 export type AgentRunResult = {runId:string;status:string;agentType:string;result:Record<string,unknown>;requiresApproval:boolean;createdAt:string};
+export type ProductivityFeatures = {tasksPlanned:number;focusHours:number;interruptions:number;overdueTasks:number;estimatedMinutes:number;previousCompletionRate:number};
+export type ProductivityPrediction = {completionLikely:boolean;completionProbability:number;predictedActualMinutes:number;cluster:number;modelVersion:string};
+export type MlMetrics = {modelVersion:string;datasetRows:number;classification:{accuracy:number;f1:number;rocAuc:number;positiveRate:number};regression:{maeMinutes:number;rmseMinutes:number;r2:number};clustering:{clusters:number;silhouette:number};validation:string};
