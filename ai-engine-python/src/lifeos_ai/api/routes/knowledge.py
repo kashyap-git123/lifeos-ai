@@ -1,6 +1,5 @@
 import base64
 import binascii
-from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from lifeos_ai.core.security import require_internal_service_token
 from lifeos_ai.schemas.knowledge import DocumentUploadRequest,KnowledgeQueryRequest,RetrievalEvaluationRequest,MultiHopRequest

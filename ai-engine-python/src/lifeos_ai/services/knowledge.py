@@ -1,6 +1,5 @@
 """User-isolated document ingestion, hybrid retrieval, citations and multi-hop RAG."""
 import hashlib
-import json
 from rank_bm25 import BM25Okapi
 from fastapi import HTTPException
 from lifeos_ai.core.database import connection

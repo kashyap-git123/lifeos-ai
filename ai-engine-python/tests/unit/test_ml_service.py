@@ -1,5 +1,5 @@
 from lifeos_ai.schemas.ml import ProductivityFeatures
-from lifeos_ai.services.ml import build_productivity_dataset, clean_and_engineer, predict_productivity
+from lifeos_ai.services.ml import build_productivity_dataset, predict_productivity
 
 def test_productivity_dataset_is_reproducible_and_engineered():
     first=build_productivity_dataset(120,42)
