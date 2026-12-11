@@ -36,6 +36,7 @@ A checkbox is checked only after its acceptance tests pass in the target environ
 [x] Add secure document upload validation
 [x] Add baseline security response headers
 [x] Add Java security/upload unit tests
+[x] Add Testcontainers PostgreSQL audit persistence test
 [x] Add Python security unit/API tests
 [x] Add Playwright authentication-page smoke tests
 [x] Add CI test workflow
