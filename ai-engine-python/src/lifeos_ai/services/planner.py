@@ -139,9 +139,13 @@ async def create_plan(request: PlannerRequest, settings: Settings) -> PlannerRes
 
     gateway = OllamaGateway(settings)
     try:
-        result = await gateway.generate_planner_json(
-            request.model_dump(by_alias=True, mode="json")
-        )
+        with observe_model_call("planner", settings.ollama_model, request.model_dump_json(by_alias=True)) as telemetry:
+            result = await gateway.generate_planner_json(
+                request.model_dump(by_alias=True, mode="json")
+            )
+            telemetry["output_text"] = result.content
+            telemetry["input_tokens"] = result.prompt_tokens_estimate
+            telemetry["success"] = True
         raw = json.loads(result.content)
         if not isinstance(raw, dict):
             raise ModelOutputError("The model response must be a JSON object.")
