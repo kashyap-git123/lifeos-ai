@@ -8,7 +8,9 @@ import { api } from "@/lib/api";
 type Summary = {
   event_count: number;
   model_call_count: number;
-  http_request_count: number;\n  retrieval_call_count: number;\n  retrieved_chunk_count: number;
+  http_request_count: number;
+  retrieval_call_count: number;
+  retrieved_chunk_count: number;
   model_latency_ms: { p50: number; p95: number; average: number };
   estimated_input_tokens: number;
   estimated_output_tokens: number;
@@ -55,7 +57,8 @@ export default function EvaluationPage() {
         <Metric icon={<Activity size={17}/>} label="Model calls" value={summary.model_call_count.toLocaleString()} detail="Recorded in this service process"/>
         <Metric icon={<Clock3 size={17}/>} label="Average model latency" value={summary.model_latency_ms.average.toFixed(1)+" ms"} detail={"P95 "+summary.model_latency_ms.p95.toFixed(1)+" ms"}/>
         <Metric icon={<Zap size={17}/>} label="Estimated tokens" value={(summary.estimated_input_tokens+summary.estimated_output_tokens).toLocaleString()} detail={summary.estimated_input_tokens.toLocaleString()+" input · "+summary.estimated_output_tokens.toLocaleString()+" output"}/>
-        <Metric icon={<BarChart3 size={17}/>} label="HTTP requests" value={summary.http_request_count.toLocaleString()} detail="Captured by AI service middleware"/>\n        <Metric icon={<Search size={17}/>} label="RAG retrievals" value={summary.retrieval_call_count.toLocaleString()} detail={summary.retrieved_chunk_count.toLocaleString()+" chunks returned"}/>
+        <Metric icon={<BarChart3 size={17}/>} label="HTTP requests" value={summary.http_request_count.toLocaleString()} detail="Captured by AI service middleware"/>
+        <Metric icon={<Search size={17}/>} label="RAG retrievals" value={summary.retrieval_call_count.toLocaleString()} detail={summary.retrieved_chunk_count.toLocaleString()+" chunks returned"}/>
       </section>
       <section className="panel p-5 md:p-6 space-y-4">
         <h2 className="font-semibold">Model and provider status</h2>
