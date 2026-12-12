@@ -26,19 +26,23 @@ class AgentModel:
         if tools:
             body["tools"] = tools
         try:
-            async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
-                response = await client.post(
-                    self.settings.ollama_base_url.rstrip("/") + "/api/chat", json=body
-                )
-                response.raise_for_status()
-                payload = response.json()
-            message = payload.get("message")
-            if not isinstance(message, dict):
-                raise ValueError("Ollama returned an invalid message.")
-            return message
+            with observe_model_call("agent-chat", self.settings.ollama_model, json.dumps(messages, ensure_ascii=False)) as telemetry:
+                async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
+                    response = await client.post(
+                        self.settings.ollama_base_url.rstrip("/") + "/api/chat", json=body
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
+                message = payload.get("message")
+                if not isinstance(message, dict):
+                    raise ValueError("Ollama returned an invalid message.")
+                telemetry["output_text"] = str(message.get("content", ""))
+                telemetry["input_tokens"] = payload.get("prompt_eval_count")
+                telemetry["output_tokens"] = payload.get("eval_count")
+                telemetry["success"] = True
+                return message
         except (httpx.HTTPError, ValueError, TypeError) as exc:
             raise AgentModelUnavailable("The configured local Ollama model is unavailable.") from exc
-
     async def route(self, goal: str, allowed: list[str]) -> list[str]:
         prompt = (
             "You are the LifeOS supervisor. Choose the smallest set of specialist workers needed. "
