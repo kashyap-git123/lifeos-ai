@@ -1,4 +1,5 @@
-import logging\nimport time
+import logging
+import time
 
 from fastapi import FastAPI
 
@@ -12,7 +13,8 @@ from lifeos_ai.api.routes.observability import router as observability_router
 from lifeos_ai.api.routes.multimodal import router as multimodal_router
 from lifeos_ai.api.routes.planner import router as planner_router
 from lifeos_ai.api.routes.task_interpretation import router as task_router
-from lifeos_ai.core.config import get_settings\nfrom lifeos_ai.services.observability import record_http_request
+from lifeos_ai.core.config import get_settings
+from lifeos_ai.services.observability import record_http_request
 
 
 def create_app() -> FastAPI:
@@ -34,7 +36,14 @@ def create_app() -> FastAPI:
     app.include_router(memory_router)
     app.include_router(agents_router)
     app.include_router(ml_router)
-    app.include_router(observability_router)\n\n    @app.middleware("http")\n    async def capture_request_metrics(request, call_next):\n        started = time.perf_counter()\n        response = await call_next(request)\n        record_http_request(request.method, request.url.path, response.status_code, (time.perf_counter() - started) * 1000)\n        return response
+    app.include_router(observability_router)
+
+    @app.middleware("http")
+    async def capture_request_metrics(request, call_next):
+        started = time.perf_counter()
+        response = await call_next(request)
+        record_http_request(request.method, request.url.path, response.status_code, (time.perf_counter() - started) * 1000)
+        return response
     app.include_router(multimodal_router)
 
     @app.get("/", include_in_schema=False)
