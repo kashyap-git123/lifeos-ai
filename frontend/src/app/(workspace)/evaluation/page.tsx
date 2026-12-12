@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Activity, BarChart3, Clock3, RefreshCw, Zap } from "lucide-react";
 import { api } from "@/lib/api";
 
@@ -78,6 +79,6 @@ export default function EvaluationPage() {
   </div>;
 }
 
-function Metric({icon,label,value,detail}:{icon:React.ReactNode;label:string;value:string;detail:string}) {
+function Metric({icon,label,value,detail}:{icon:ReactNode;label:string;value:string;detail:string}) {
   return <article className="panel p-4"><div className="flex items-center gap-2 text-violet-200">{icon}<span className="text-xs text-slate-400">{label}</span></div><p className="mt-3 text-2xl font-semibold tabular-nums">{value}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></article>;
 }
