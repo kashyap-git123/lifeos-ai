@@ -1,7 +1,7 @@
 package com.lifeosai.backend.user;
 import com.fasterxml.jackson.databind.ObjectMapper;import com.lifeosai.backend.role.entity.Role;import com.lifeosai.backend.role.repository.RoleRepository;import com.lifeosai.backend.user.repository.UserRepository;import org.junit.jupiter.api.BeforeEach;import org.junit.jupiter.api.Test;import org.springframework.beans.factory.annotation.Autowired;import org.springframework.boot.test.context.SpringBootTest;import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;import org.springframework.http.MediaType;import org.springframework.test.context.ActiveProfiles;import org.springframework.test.web.servlet.MockMvc;import java.util.Map;import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 @SpringBootTest @AutoConfigureMockMvc @ActiveProfiles("test") class AuthControllerIntegrationTests{
- @Autowired MockMvc mvc;@Autowired ObjectMapper mapper;@Autowired RoleRepository roles;@Autowired UserRepository users;
+ @Autowired MockMvc mvc;@Autowired RoleRepository roles;@Autowired UserRepository users;private final ObjectMapper mapper=new ObjectMapper();
  @BeforeEach void setup(){users.deleteAll();roles.deleteAll();roles.save(new Role("USER","Standard LifeOS user"));}
  @Test void registersAndLogsInWithJwt()throws Exception{
   String register=mapper.writeValueAsString(Map.of("fullName","Demo User","email","demo@example.com","password","StrongPassword!123"));

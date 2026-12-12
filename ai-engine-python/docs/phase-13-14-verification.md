@@ -20,3 +20,17 @@ RAGAS, DeepEval and Langfuse are optional integrations. Their dependencies can b
 - Verify the dashboard in the running application and check telemetry privacy.
 
 These steps require a real runtime and workstation dependencies. Code presence and synthetic fixture tests alone do not make either phase 100% complete.
+
+## Local verification performed
+- Python environment created from `pyproject.toml` and the full pytest suite passed: 42 tests.
+- Focused Phase 13/14 tests passed: speech/OCR payload validation, multimodal route behavior, RAG metrics and observability payloads.
+- The LoRA experiment now splits reviewed examples into training and held-out sets and reports baseline loss, adapter loss and held-out loss improvement.
+- Spring Boot integration completed for protected multimodal and evaluation proxy endpoints.
+- Next.js dependencies restored, TypeScript passed, ESLint passed and the production build passed.
+- Java backend Maven tests passed after restoring Spring Boot 4 test dependencies and fixing unauthenticated 401 handling.
+
+## Live-runtime gates still requiring workstation evidence
+- Faster-whisper transcription, native Tesseract OCR and Ollama vision/meeting summarization.
+- A real LoRA training run and disjoint baseline-vs-adapter evaluation.
+- RAGAS, DeepEval and Langfuse against local or self-hosted runtimes.
+- Live model benchmarking and frontend dashboard verification with all services running.

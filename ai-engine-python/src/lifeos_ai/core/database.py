@@ -1,8 +1,12 @@
 """Small synchronous PostgreSQL boundary; every query is scoped by trusted user_id."""
+
 from contextlib import contextmanager
+
 import psycopg
 from psycopg.rows import dict_row
+
 from lifeos_ai.core.config import get_settings
+
 
 @contextmanager
 def connection():

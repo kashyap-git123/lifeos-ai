@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Activity, BrainCircuit, CalendarDays, CheckSquare, Command, LayoutDashboard, LogOut, PanelLeftClose, Sparkles, BookOpen, Brain, Bot, LineChart } from "lucide-react";
+import { Activity, BrainCircuit, CalendarDays, CheckSquare, Command, LayoutDashboard, LogOut, PanelLeftClose, Sparkles, BookOpen, Brain, Bot, LineChart, FlaskConical } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "@/lib/api";
-const navigation=[{href:"/dashboard",label:"Overview",icon:LayoutDashboard},{href:"/tasks",label:"My tasks",icon:CheckSquare},{href:"/planner",label:"AI planner",icon:Sparkles},{href:"/knowledge",label:"Knowledge brain",icon:BookOpen},{href:"/memory",label:"AI memory",icon:Brain},{href:"/agents",label:"AI agents",icon:Bot},{href:"/insights",label:"ML insights",icon:LineChart}];
+const navigation=[{href:"/dashboard",label:"Overview",icon:LayoutDashboard},{href:"/tasks",label:"My tasks",icon:CheckSquare},{href:"/planner",label:"AI planner",icon:Sparkles},{href:"/knowledge",label:"Knowledge brain",icon:BookOpen},{href:"/memory",label:"AI memory",icon:Brain},{href:"/agents",label:"AI agents",icon:Bot},{href:"/insights",label:"ML insights",icon:LineChart},{href:"/engineering",label:"AI engineering",icon:FlaskConical}];
 export function AppShell({children}:{children:ReactNode}) {
  const pathname=usePathname(),router=useRouter();const [mobileOpen,setMobileOpen]=useState(false);
  async function signOut(){try{await api.logout()}catch{/* local cookie is cleared by proxy */}router.push("/login");router.refresh()}
