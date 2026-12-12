@@ -5,6 +5,7 @@ from typing import Any
 import httpx
 
 from lifeos_ai.core.config import Settings
+from lifeos_ai.services.observability import observe_model_call
 
 
 class AgentModelUnavailable(RuntimeError):
