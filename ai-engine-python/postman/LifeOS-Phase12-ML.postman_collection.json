@@ -1,0 +1,10 @@
+{
+  "info":{"name":"LifeOS Phase 12 - Traditional ML","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item":[
+    {"name":"Dataset summary","request":{"method":"GET","header":[{"key":"X-Internal-Service-Token","value":"{{internalToken}}"}],"url":"{{aiBaseUrl}}/internal/v1/ml/dataset"}},
+    {"name":"Model metrics","request":{"method":"GET","header":[{"key":"X-Internal-Service-Token","value":"{{internalToken}}"}],"url":"{{aiBaseUrl}}/internal/v1/ml/metrics"}},
+    {"name":"Predict productivity","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-Internal-Service-Token","value":"{{internalToken}}"}],"body":{"mode":"raw","raw":"{\"tasksPlanned\":6,\"focusHours\":4.5,\"interruptions\":2,\"overdueTasks\":1,\"estimatedMinutes\":240,\"previousCompletionRate\":0.8}"},"url":"{{aiBaseUrl}}/internal/v1/ml/predict"}},
+    {"name":"Explain prediction","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"X-Internal-Service-Token","value":"{{internalToken}}"}],"body":{"mode":"raw","raw":"{\"tasksPlanned\":6,\"focusHours\":4.5,\"interruptions\":2,\"overdueTasks\":1,\"estimatedMinutes\":240,\"previousCompletionRate\":0.8}"},"url":"{{aiBaseUrl}}/internal/v1/ml/explain"}},
+    {"name":"Cluster profiles","request":{"method":"GET","header":[{"key":"X-Internal-Service-Token","value":"{{internalToken}}"}],"url":"{{aiBaseUrl}}/internal/v1/ml/clusters"}}
+  ]
+}
