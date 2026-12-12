@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Bot, BookOpen, CheckCircle2, Clock3, FlaskConical, LoaderCircle, Play, RefreshCw, Search, ShieldCheck, XCircle } from "lucide-react";
+import { Bot, CheckCircle2, Clock3, FlaskConical, LoaderCircle, Play, RefreshCw, Search, ShieldCheck, XCircle } from "lucide-react";
 import { api } from "@/lib/api";
 import type { AgentRun, AgentWorker, MCPToolSummary } from "@/lib/types";
 
@@ -35,14 +35,10 @@ export default function AgentsPage() {
       const [items, tools] = await Promise.all([api.listAgentRuns(), api.mcpTools()]);
       setRuns(items);
       setMcpTools(tools);
-      if (selected) {
-        const current = items.find(item => item.id === selected.id);
-        if (current) setSelected(current);
-      }
     } catch (value) {
       setError(value instanceof Error ? value.message : "Unable to load agent workspace.");
     }
-  }, [selected]);
+  }, []);
 
   useEffect(() => {
     const handle = window.setTimeout(() => { void refresh(); }, 0);
