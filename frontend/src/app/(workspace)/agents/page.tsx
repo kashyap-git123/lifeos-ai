@@ -185,7 +185,7 @@ export default function AgentsPage() {
                 </div>
               )}
 
-              {Boolean(result) && (
+              {result !== null && result !== undefined ? (
                 <div className="space-y-3">
                   <div className="rounded-xl border border-white/10 p-4">
                     <h3 className="text-sm font-semibold">Supervisor summary</h3>
@@ -204,7 +204,7 @@ export default function AgentsPage() {
                     </div>
                   )}
                 </div>
-              )}
+              ) : null}
 
               <div>
                 <h3 className="flex items-center gap-2 text-sm font-semibold"><Clock3 size={15}/>Execution trace</h3>
