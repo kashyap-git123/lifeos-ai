@@ -38,10 +38,9 @@ public class KnowledgeController {
             throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "Documents must be 10 MB or smaller.");
         }
         String filename = file.getOriginalFilename() == null ? "document.txt" : file.getOriginalFilename();
-        String type = file.getContentType() == null ? "application/octet-stream" : file.getContentType();
         try {
             return ApiResponse.success("Document indexed in your private knowledge base",
-                    knowledge.upload(userId, filename, type, file.getBytes()));
+                    knowledge.upload(userId, filename, file.getBytes()));
         } catch (java.io.IOException exception) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Could not read uploaded document.", exception);
         }
