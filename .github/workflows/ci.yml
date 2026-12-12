@@ -44,13 +44,19 @@ jobs:
    - run: npm run test:e2e
 
  security:
+  needs: [java]
   runs-on: ubuntu-latest
   steps:
    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+   - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.6.0
+     with: {distribution: temurin, java-version: "21", cache: maven, cache-dependency-path: backend-java/pom.xml}
+   - name: Warm Maven dependency cache for offline Java analysis
+     run: mvn -B -ntp -f backend-java/pom.xml dependency:resolve
    - name: Scan dependencies, configuration and secrets with Trivy
      run: |
       docker run --rm \
        -v "${GITHUB_WORKSPACE}:/work" \
+       -v "${HOME}/.m2:/root/.m2" \
        aquasec/trivy:0.77.0 fs \
        --scanners vuln,misconfig,secret \
        --severity HIGH,CRITICAL \
