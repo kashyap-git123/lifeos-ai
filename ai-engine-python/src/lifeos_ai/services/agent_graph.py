@@ -7,12 +7,15 @@ from uuid import UUID
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import RetryPolicy, interrupt
+import httpx
+import psycopg
 
 from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.knowledge import KnowledgeQueryRequest
-from lifeos_ai.services.agent_model import AgentModel
+from lifeos_ai.services.agent_model import AgentModel, AgentModelUnavailable
 from lifeos_ai.services.agent_store import AgentStore
 from lifeos_ai.services.agent_tools import AgentToolDispatcher, TASK_TOOLS, tool_schema
+from lifeos_ai.services.knowledge_embeddings import EmbeddingUnavailable
 from lifeos_ai.services.knowledge_rag import KnowledgeRag
 from lifeos_ai.services.knowledge_store import database_url
 from lifeos_ai.services.mcp_registry import MCPRegistry
@@ -30,6 +33,11 @@ class AgentState(TypedDict, total=False):
     approval_decision: str
     execution_results: list[dict]
     final_result: dict
+
+
+def _transient_retryable(exc: Exception) -> bool:
+    return isinstance(exc, (AgentModelUnavailable, EmbeddingUnavailable, psycopg.Error,
+                            httpx.TransportError, TimeoutError, ConnectionError))
 
 
 def _fallback_route(goal: str, allowed: list[str]) -> list[str]:
@@ -187,9 +195,9 @@ def build_agent_graph(settings: Settings, store: AgentStore | None = None,
         return remaining[0] if remaining else "approval"
 
     builder = StateGraph(AgentState)
-    builder.add_node("supervisor", supervisor, retry_policy=RetryPolicy(max_attempts=2))
+    builder.add_node("supervisor", supervisor, retry_policy=RetryPolicy(max_attempts=2, retry_on=_transient_retryable))
     builder.add_node("dispatch", lambda state: {})
-    builder.add_node("task_agent", task_agent, retry_policy=RetryPolicy(max_attempts=3))
+    builder.add_node("task_agent", task_agent, retry_policy=RetryPolicy(max_attempts=3, retry_on=_transient_retryable))
     builder.add_node("knowledge_agent", knowledge_agent, retry_policy=RetryPolicy(max_attempts=3))
     builder.add_node("research_agent", research_agent, retry_policy=RetryPolicy(max_attempts=3))
     builder.add_node("human_approval", approval)
