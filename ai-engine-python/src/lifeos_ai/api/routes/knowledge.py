@@ -1,6 +1,6 @@
 """Internal endpoints for the authenticated Java knowledge gateway."""
 import hashlib
-from io import BytesIO
+from pathlib import PurePath
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
@@ -35,7 +35,7 @@ async def upload_document(
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Documents must be 10 MB or smaller.")
-    filename = file.filename or "document.txt"
+    filename = PurePath((file.filename or "document.txt").replace("\\\\", "/")).name[:255]
     try:
         extracted, content_type = extract_text(filename, data)
         chunks = chunk_text(extracted)
