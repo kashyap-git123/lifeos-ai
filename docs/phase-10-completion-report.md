@@ -27,7 +27,7 @@ See [Phase 10 Memory API](api-design/phase-10-memory-api.md). Public gateway rou
 
 ## Validation
 
-The Phase 10 workflow runs Python unit/API tests and live PostgreSQL 17/pgvector integration tests, Java 21 Spring integration tests, and frontend typecheck/lint/production build. Final run results will be recorded here after CI completes.
+The Phase 10 workflow runs Python unit/API tests and live PostgreSQL 17/pgvector integration tests, Java 21 Spring integration tests, and frontend typecheck/lint/production build. Final Phase 10 validation passed on commit `edf404b49e67dc9f08a607dbe11103c41403fc15` (workflow run [48979581565](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48979581565)): Python **54 passed** with live PostgreSQL 17/pgvector migrations and memory owner-isolation integration; Java **22 tests passed, 0 failures**; frontend TypeScript typecheck, ESLint and Next.js production build all passed. Phase 9 regression Python tests also passed with V4 applied.
 
 ## Local setup
 
