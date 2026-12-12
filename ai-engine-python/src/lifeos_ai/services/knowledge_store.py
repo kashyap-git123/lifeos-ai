@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from typing import Any
 
 import psycopg
+from pgvector import Vector
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
 from rank_bm25 import BM25Okapi
@@ -61,7 +62,7 @@ class KnowledgeStore:
                     """INSERT INTO knowledge_chunks
                        (document_id,user_id,chunk_index,content,embedding,metadata)
                        VALUES (%s,%s,%s,%s,%s,%s::jsonb)""",
-                    (document["id"], user_id, chunk.chunk_index, chunk.content, vector,
+                    (document["id"], user_id, chunk.chunk_index, chunk.content, Vector(vector),
                      json.dumps({"page": chunk.page})),
                 )
             return document
@@ -83,6 +84,7 @@ class KnowledgeStore:
             return result.rowcount > 0
 
     def vector_search(self, user_id: int, query_vector: list[float], limit: int) -> list[dict]:
+        query_embedding = Vector(query_vector)
         with connection() as conn:
             return conn.execute(
                 """SELECT c.id AS chunk_id,c.document_id,c.chunk_index,c.content,c.metadata,
@@ -90,7 +92,7 @@ class KnowledgeStore:
                    FROM knowledge_chunks c JOIN knowledge_documents d ON d.id=c.document_id
                    WHERE c.user_id=%s AND d.user_id=%s
                    ORDER BY c.embedding <=> %s LIMIT %s""",
-                (query_vector, user_id, user_id, query_vector, limit),
+                (query_embedding, user_id, user_id, query_embedding, limit),
             ).fetchall()
 
     def keyword_search(self, user_id: int, query: str, limit: int) -> list[dict]:
