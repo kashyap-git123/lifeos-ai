@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.planner import PlannerRequest, PlannerResponse, PlannedTask
 from lifeos_ai.services.model_gateway import ModelOutputError, OllamaGateway
+from lifeos_ai.services.observability import observe_model_call
 
 
 PRIORITY_WEIGHT = {"URGENT": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}
