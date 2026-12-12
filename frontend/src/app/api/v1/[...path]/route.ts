@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 const backendUrl = (process.env.LIFEOS_BACKEND_URL ?? "http://localhost:8080").replace(/\/$/, "");
 const allowedHeaders = ["accept", "content-type", "x-request-id"];
 type RouteContext = { params: Promise<{ path: string[] }> };
+type LoginPayload = { data?: { accessToken?: unknown; expiresIn?: unknown; [key: string]: unknown }; [key: string]: unknown };
 async function proxy(request: NextRequest, context: RouteContext) {
   const { path } = await context.params;
   if (!path.length || path.length > 5 || path.some(segment => !/^[a-zA-Z0-9_-]{1,80}$/.test(segment)))
@@ -22,8 +23,8 @@ async function proxy(request: NextRequest, context: RouteContext) {
     const upstream = await fetch(url, { method: request.method, headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer(),
       cache: "no-store", signal: AbortSignal.timeout(15000) });
-    let loginPayload: { data?: { accessToken?: unknown; expiresIn?: unknown; [key: string]: unknown }; [key: string]: unknown } | null = null;
-    if (endpoint === "auth/login" && upstream.ok) loginPayload = await upstream.clone().json().catch(() => null) as typeof loginPayload;
+    let loginPayload: LoginPayload | null = null;
+    if (endpoint === "auth/login" && upstream.ok) loginPayload = await upstream.clone().json().catch(() => null) as LoginPayload | null;
     const responseHeaders = new Headers();
     const contentType = upstream.headers.get("content-type");
     if (contentType) responseHeaders.set("content-type", contentType);
