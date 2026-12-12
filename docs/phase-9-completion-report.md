@@ -76,10 +76,12 @@ Internal FastAPI endpoints require `X-Internal-Service-Token`:
 
 The evaluation endpoint accepts labelled examples with expected and retrieved document IDs, citation presence and human-labelled answer support. It returns mean Recall@K, citation rate and support rate. Populate a representative golden dataset from your own project documents before drawing quality conclusions.
 
-## Verification
+## Verification — successful GitHub Actions
 
-GitHub Actions workflow `.github/workflows/phase9-validation.yml`:
-- Installs the Python service and runs parser, retrieval, API and live PostgreSQL/pgvector integration tests.
-- Runs Java 21 Maven tests.
-- Runs frontend TypeScript, ESLint and production build checks.
-- Installs Ollama, downloads `nomic-embed-text` and verifies a real 768-dimensional embedding.
+Final PR validation: [Phase 9 RAG validation #48978374559](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48978374559).
+
+- Python: **45 passed**, including a live PostgreSQL 17/pgvector integration test that applied migrations V1–V3 and verified document CRUD, vector search, BM25 retrieval and owner isolation.
+- Java 21: **17 passed, 0 failures, 0 errors**; includes five knowledge API integration tests.
+- Frontend: **TypeScript typecheck passed, ESLint passed and Next.js production build passed**.
+- Ollama: **installation passed, `nomic-embed-text` pulled and real 768-dimensional embedding smoke test passed**.
+- The Phase 7 and Phase 8 validation workflows also passed on the same PR commit.
