@@ -7,7 +7,9 @@ import tools.jackson.databind.ObjectMapper;import com.lifeosai.backend.role.enti
   String register=mapper.writeValueAsString(Map.of("fullName","Demo User","email","demo@example.com","password","StrongPassword!123"));
   mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(register)).andExpect(status().isCreated()).andExpect(jsonPath("$.data.email").value("demo@example.com"));
   String login=mapper.writeValueAsString(Map.of("email","demo@example.com","password","StrongPassword!123"));
-  mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content(login)).andExpect(status().isOk()).andExpect(jsonPath("$.data.accessToken").isNotEmpty()).andExpect(jsonPath("$.data.user.roles[0]").value("USER"));
+  String loginResponse=mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content(login)).andExpect(status().isOk()).andExpect(jsonPath("$.data.accessToken").isNotEmpty()).andExpect(jsonPath("$.data.user.roles[0]").value("USER")).andReturn().getResponse().getContentAsString();
+  String token=mapper.readTree(loginResponse).path("data").path("accessToken").asText();
+  mvc.perform(get("/api/v1/users/me").header("Authorization","Bearer "+token)).andExpect(status().isOk()).andExpect(jsonPath("$.data.email").value("demo@example.com"));
  }
  @Test void rejectsDuplicateRegistration()throws Exception{
   String body=mapper.writeValueAsString(Map.of("fullName","Demo User","email","demo@example.com","password","StrongPassword!123"));
