@@ -9,7 +9,8 @@ from lifeos_ai.services.agent_store import AgentStore
 from lifeos_ai.services.knowledge_store import connection
 
 pytestmark = pytest.mark.skipif(
-    not os.getenv("LIFEOS_DATABASE_URL") or os.getenv("LIFEOS_AGENT_SCHEMA_ENABLED") != "1",\n    reason="Requires PostgreSQL integration service with Phase 11 schema"
+    not os.getenv("LIFEOS_DATABASE_URL") or os.getenv("LIFEOS_AGENT_SCHEMA_ENABLED") != "1",
+    reason="Requires PostgreSQL integration service with Phase 11 schema"
 )
 
 
