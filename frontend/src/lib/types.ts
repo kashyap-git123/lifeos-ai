@@ -16,3 +16,7 @@ export type PlannerPlanResponse = { model: string; provider: string; generatedAt
 export type KnowledgeDocument = { id: number; filename: string; title: string; content_type: string; status: "READY" | "PROCESSING" | "FAILED"; chunk_count: number; created_at: string };
 export type KnowledgeCitation = { source_index: number; document_id: number; filename: string; title: string; chunk_id: number; chunk_index: number; page?: number | null; quote: string; relevance: number };
 export type KnowledgeAnswer = { answer: string; citations: KnowledgeCitation[]; retrieval: Record<string, string | number>; requires_review: boolean; warnings: string[] };
+
+export type Conversation = { id: number; title: string; created_at: string; updated_at: string };
+export type ChatMessage = { id: number; role: "USER" | "ASSISTANT" | "SYSTEM"; content: string; created_at: string };
+export type Memory = { id: number; memory_type: "SHORT_TERM" | "LONG_TERM" | "SEMANTIC" | "EPISODIC"; content: string; category: string; confidence: number; active: boolean; created_at: string; updated_at: string };
