@@ -71,7 +71,10 @@ class OllamaGateway:
 
         if not isinstance(data, dict):
             raise ModelOutputError("Ollama returned an invalid response envelope.")
-        content = data.get("message", {}).get("content")
+        message = data.get("message")
+        if not isinstance(message, dict):
+            raise ModelOutputError("Ollama returned an invalid message envelope.")
+        content = message.get("content")
         if not isinstance(content, str) or not content.strip():
             raise ModelOutputError("Ollama returned an empty response.")
         return ModelResult(
