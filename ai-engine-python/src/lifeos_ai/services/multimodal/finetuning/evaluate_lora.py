@@ -7,7 +7,7 @@ import torch
 def evaluate(model, tokenizer, rows: list[dict], max_length: int) -> dict:
     model.eval(); losses=[]
     for row in rows:
-        text=f"### Instruction:\\n{row['instruction']}\\n\\n### Response:\\n{row['response']}{tokenizer.eos_token}"
+        text=f"### Instruction:\n{row['instruction']}\n\n### Response:\n{row['response']}{tokenizer.eos_token}"
         encoded=tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length)
         with torch.no_grad(): output=model(**encoded, labels=encoded["input_ids"])
         losses.append(float(output.loss.detach().cpu()))
