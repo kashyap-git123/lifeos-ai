@@ -68,16 +68,16 @@ Phase 7: Authentication and Task Management
 [x] Write integration tests
 
 Phase 8: LLM Engineering and Intelligent Planner
-[ ] Install Ollama
-[ ] Download and test a small local LLM
-[ ] Learn tokenization and context windows
-[ ] Implement model gateway
-[ ] Implement prompt templates
-[ ] Implement structured outputs
-[ ] Extract tasks from natural language
-[ ] Implement priority suggestions
-[ ] Generate daily schedules
-[ ] Evaluate planner results
+[x] Install Ollama through repeatable Windows and macOS/Linux setup scripts; CI installation smoke test
+[x] Download and test qwen2.5:3b with JSON-mode inference in CI
+[x] Learn tokenization and context windows (documented approximate token estimation and configurable context budget)
+[x] Implement model gateway
+[x] Implement prompt templates with untrusted-input boundaries
+[x] Implement validated structured outputs
+[x] Extract tasks from natural language
+[x] Implement priority suggestions
+[x] Generate timezone-aware daily schedule proposals
+[x] Evaluate planner outputs with repeatable contract metrics and documented quality limitations
 
 Phase 9: Personal Knowledge Brain and Advanced RAG
 [ ] Implement PDF, DOCX and TXT upload
