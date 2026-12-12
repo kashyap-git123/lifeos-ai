@@ -105,12 +105,14 @@ class KnowledgeStore:
             ).fetchall()
         if not rows:
             return []
-        corpus = [_tokens(row["content"]) for row in rows]
+        tokenized = [(row, _tokens(row["content"])) for row in rows]
+        tokenized = [(row, tokens) for row, tokens in tokenized if tokens]
         query_terms = _tokens(query)
-        if not query_terms:
+        if not query_terms or not tokenized:
             return []
+        corpus = [tokens for _, tokens in tokenized]
         scores = BM25Okapi(corpus).get_scores(query_terms)
-        ranked = sorted(zip(rows, scores, strict=True), key=lambda pair: pair[1], reverse=True)
+        ranked = sorted(zip([row for row, _ in tokenized], scores, strict=True), key=lambda pair: pair[1], reverse=True)
         return [dict(row, keyword_score=float(score)) for row, score in ranked[:limit] if score > 0]
 
 
