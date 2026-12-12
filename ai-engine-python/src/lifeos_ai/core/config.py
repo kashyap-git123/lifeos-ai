@@ -13,8 +13,11 @@ class Settings(BaseSettings):
     environment: str = "development"
     log_level: str = "INFO"
     internal_api_token: str | None = None
+    database_url: str = ""
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen2.5:3b"
+    embedding_model: str = "nomic-embed-text"
+    embedding_dimensions: int = Field(default=768, ge=1, le=4096)
     ollama_timeout_seconds: float = Field(default=90.0, gt=0, le=600)
     ollama_num_ctx: int = Field(default=8192, ge=512, le=131072)
     planner_timezone: str = "Asia/Kolkata"
