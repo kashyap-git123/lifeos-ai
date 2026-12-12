@@ -113,8 +113,12 @@ class KnowledgeStore:
             return []
         corpus = [tokens for _, tokens in tokenized]
         scores = BM25Okapi(corpus).get_scores(query_terms)
-        ranked = sorted(zip([row for row, _ in tokenized], scores, strict=True), key=lambda pair: pair[1], reverse=True)
-        return [dict(row, keyword_score=float(score)) for row, score in ranked[:limit] if score > 0]
+        ranked = sorted(zip(tokenized, scores, strict=True), key=lambda pair: pair[1], reverse=True)
+        return [
+            dict(row, keyword_score=float(score))
+            for (row, tokens), score in ranked
+            if set(query_terms).intersection(tokens)
+        ][:limit]
 
 
 def reciprocal_rank_fusion(
