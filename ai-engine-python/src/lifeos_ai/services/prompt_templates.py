@@ -12,7 +12,7 @@ urgency and deadlines; do not mark everything urgent. Schedule only within the s
 timezone, work window, and available minutes. Use ISO-8601 timestamps with the supplied timezone
 offset. Do not overlap task blocks. Ensure each block duration matches estimatedMinutes. Never
 claim a task was created, saved, or completed. Include a short rationale for every recommendation.
-The user must confirm the proposal before any application action is taken."""
+The user must confirm the plan before any application action is taken."""
 
 PLANNER_RESPONSE_CONTRACT = {
     "model": "string",
