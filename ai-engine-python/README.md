@@ -166,3 +166,26 @@ Authenticated Java gateway:
 The browser communicates with Java only. Java derives the user ID from the authenticated principal. Python internal routes require the service token. See `docs/api-design/phase-11-agents-api.md` and import `postman/LifeOS-Phase11-Agents.postman_collection.json`.
 
 Open **AI agents** in the Next.js workspace to submit a goal, select workers, inspect execution history and review approval requests.
+
+
+## Phase 12 — Traditional machine learning
+
+The internal service now includes a reproducible synthetic productivity dataset and a complete classical ML baseline:
+- Pandas cleaning, imputation and engineered productivity features.
+- Random forest classification for completion likelihood.
+- Random forest regression for actual completion duration.
+- StandardScaler and exploratory four-cluster KMeans.
+- Held-out accuracy, F1, ROC-AUC, MAE, RMSE, R² and silhouette metrics.
+- Local SHAP TreeExplainer feature impacts.
+- Protected FastAPI endpoints for dataset summary, metrics, predictions, explanations and cluster profiles.
+
+The authenticated Next.js **Productivity insights** workspace calls Spring Boot only. Java forwards requests to the internal FastAPI service using the shared service token. Install the expanded Python dependencies with `python -m pip install -r requirements-dev.txt` or `python -m pip install -e ".[dev]"`.
+
+All training data is synthetic. It is not your personal task history and the metrics are not real-world accuracy claims. See `docs/api-design/phase-12-traditional-ml.md` and `docs/phase-12-completion-report.md`.
+
+
+### Phase 12 verification
+
+Import `postman/LifeOS-Phase12-Traditional-ML.postman_collection.json` and set `baseUrl` and `accessToken` to test the authenticated dataset, metrics, prediction, SHAP explanation and cluster APIs. The collection also checks that unauthenticated access is rejected.
+
+Automated Phase 12 CI passed with 86 Python tests (including PostgreSQL/pgvector integration), Ruff, 30 Java tests and frontend typecheck/lint/production build. See `../docs/phase-12-completion-report.md` for the complete scope and limitations.

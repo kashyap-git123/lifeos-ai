@@ -1,4 +1,5 @@
 import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer, Conversation, ChatMessage, Memory, AgentRun, AgentWorker, MCPToolSummary } from "@/lib/types";
+import type { ProductivityFeatures, MlMetrics, ProductivityPrediction, ProductivityExplanation, ProductivityDatasetSummary, ProductivityClusters } from "@/lib/ml-types";
 export class ApiError extends Error { constructor(message: string, public readonly status: number) { super(message); this.name = "ApiError"; } }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
  let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{...(typeof FormData!=="undefined"&&init?.body instanceof FormData?{}:{"Content-Type":"application/json"}),...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
@@ -41,5 +42,10 @@ export const api={
  getAgentRun:(id:string)=>request<AgentRun>("/api/v1/agents/runs/"+encodeURIComponent(id)),
  startAgentRun:(goal:string,agents:AgentWorker[])=>request<AgentRun>("/api/v1/agents/runs",{method:"POST",body:JSON.stringify({goal,agents})}),
  approveAgentRun:(id:string,approved:boolean,reason?:string)=>request<AgentRun>("/api/v1/agents/runs/"+encodeURIComponent(id)+"/approval",{method:"POST",body:JSON.stringify({approved,reason})}),
- mcpTools:()=>request<MCPToolSummary[]>("/api/v1/agents/mcp/tools")
+ mcpTools:()=>request<MCPToolSummary[]>("/api/v1/agents/mcp/tools"),
+ mlDataset:()=>request<ProductivityDatasetSummary>("/api/v1/ml/dataset"),
+ mlMetrics:()=>request<MlMetrics>("/api/v1/ml/metrics"),
+ mlPredict:(features:ProductivityFeatures)=>request<ProductivityPrediction>("/api/v1/ml/predict",{method:"POST",body:JSON.stringify(features)}),
+ mlExplain:(features:ProductivityFeatures)=>request<ProductivityExplanation>("/api/v1/ml/explain",{method:"POST",body:JSON.stringify(features)}),
+ mlClusters:()=>request<ProductivityClusters>("/api/v1/ml/clusters")
 };
