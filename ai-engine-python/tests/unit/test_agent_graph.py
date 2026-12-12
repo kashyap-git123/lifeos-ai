@@ -6,6 +6,7 @@ from langgraph.types import Command
 
 from lifeos_ai.core.config import Settings
 from lifeos_ai.services.agent_graph import build_agent_graph
+from lifeos_ai.services.knowledge_embeddings import EmbeddingUnavailable
 
 
 class FakeStore:
@@ -76,7 +77,7 @@ class GoodKnowledge:
     async def ask(self, *args, **kwargs):
         self.calls += 1
         if self.fail_once and self.calls == 1:
-            raise RuntimeError("temporary vector database outage")
+            raise EmbeddingUnavailable("temporary embedding service outage")
         return KnowledgeAnswer(answer="The private notes describe the project milestones.",
                                citations=[], retrieval={"retrieved_chunks": 2},
                                warnings=["No document citation was returned."])
