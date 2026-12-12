@@ -1,5 +1,4 @@
 """LangGraph supervisor/worker graph with durable checkpoints and approval interrupts."""
-import asyncio
 import json
 import os
 from typing import Any, TypedDict
@@ -7,7 +6,7 @@ from uuid import UUID
 
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, RetryPolicy, interrupt
+from langgraph.types import RetryPolicy, interrupt
 
 from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.knowledge import KnowledgeQueryRequest
