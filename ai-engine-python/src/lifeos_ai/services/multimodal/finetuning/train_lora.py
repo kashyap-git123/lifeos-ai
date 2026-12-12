@@ -21,7 +21,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token
     def tokenize(batch):
-        texts = [f"### Instruction:\\n{instruction}\\n\\n### Response:\\n{response}{tokenizer.eos_token}" for instruction, response in zip(batch["instruction"], batch["response"], strict=True)]
+        texts = [f"### Instruction:\n{instruction}\n\n### Response:\n{response}{tokenizer.eos_token}" for instruction, response in zip(batch["instruction"], batch["response"], strict=True)]
         return tokenizer(texts, truncation=True, max_length=args.max_length)
     tokenized = dataset.map(tokenize, batched=True, remove_columns=dataset["train"].column_names)
     model = AutoModelForCausalLM.from_pretrained(args.model)
