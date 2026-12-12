@@ -88,3 +88,11 @@ class AgentModel:
         # A final no-tools call prevents an infinite tool loop.
         final = await self._chat(messages)
         return str(final.get("content", "")).strip(), tool_results
+
+
+    async def route_summary(self, prompt: str) -> str:
+        message = await self._chat([
+            {"role": "system", "content": "Summarize the agent workflow results accurately and concisely."},
+            {"role": "user", "content": prompt[:14000]},
+        ])
+        return str(message.get("content", "")).strip() or "Agent workflow finished. Review the results above."
