@@ -31,7 +31,7 @@ export default function MemoryPage() {
     }
   }, []);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  useEffect(() => {\n    const handle = window.setTimeout(() => { void refresh(); }, 0);\n    return () => window.clearTimeout(handle);\n  }, [refresh]);
 
   async function openConversation(id: number) {
     setActiveId(id);
