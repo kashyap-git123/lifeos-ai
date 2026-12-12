@@ -74,3 +74,46 @@ The Phase 8 Postman collection is `postman/LifeOS-Phase8-Planner.postman_collect
 
 ## Evaluation caveat
 The evaluation endpoint measures response-contract validity, confirmation behaviour and urgent-priority frequency. These deterministic checks are useful for regressions but are not a semantic-quality benchmark. Human-labelled examples and review are required before making accuracy claims.
+
+
+## Phase 9 — Personal Knowledge Brain and Advanced RAG
+
+The Python service now supports a private document knowledge base:
+- PDF, DOCX and UTF-8 TXT uploads (10 MB maximum); text extraction, Unicode cleanup and overlapping 1,200-character chunks.
+- Local 768-dimensional embeddings using Ollama `nomic-embed-text`.
+- PostgreSQL/pgvector storage, cosine semantic search and user-scoped document/chunk access.
+- BM25Okapi keyword search, reciprocal-rank fusion and deterministic term-overlap reranking.
+- Citation-grounded answer generation using the local `qwen2.5:3b` model.
+- Experimental two-pass multi-hop retrieval and labelled Recall@K/citation/support evaluation.
+
+### Phase 9 local configuration
+
+The `.env.example` includes:
+- `LIFEOS_DATABASE_URL`: PostgreSQL connection string for the same database used by Java.
+- `LIFEOS_EMBEDDING_MODEL=nomic-embed-text`.
+- `LIFEOS_EMBEDDING_DIMENSIONS=768`.
+- `LIFEOS_INTERNAL_API_TOKEN`: same random secret as the Java backend.
+
+Start the pgvector database:
+```bash
+docker compose -f database/docker-compose.yml up -d
+```
+Start Spring Boot once so Flyway applies `V3__create_knowledge_base.sql`. Then run the Ollama installer again; it now pulls both `qwen2.5:3b` and `nomic-embed-text`, and checks both chat inference and a 768-dimensional embedding.
+
+### Knowledge API
+
+Public, authenticated Java endpoints:
+- `POST /api/v1/knowledge/documents` — multipart field `file`.
+- `GET /api/v1/knowledge/documents`.
+- `DELETE /api/v1/knowledge/documents/{documentId}`.
+- `POST /api/v1/knowledge/query` — `{ "query": "...", "topK": 6, "multiHop": false }`.
+
+The frontend **Knowledge brain** page supports upload, document listing/deletion, hybrid search, citations and the experimental multi-hop toggle. The browser calls Java only; Java derives the owner ID from the JWT principal before forwarding to FastAPI.
+
+Internal endpoints are documented in `docs/api-design/phase-9-knowledge-api.md`. Import `postman/LifeOS-Phase9-Knowledge.postman_collection.json` for direct internal API testing.
+
+### RAG evaluation and limitations
+
+The labelled evaluation endpoint reports Recall@K, citation rate and human-labelled support rate. It does not autonomously prove factual correctness. The reranker is a lightweight term-overlap baseline rather than a trained cross-encoder. BM25 scans up to 10,000 chunks per user. Text-based PDFs are supported; OCR for scanned PDFs is not included. Multi-hop is experimental. Verify important claims against the returned excerpts.
+
+Run the Python test suite with `bash scripts/test.sh`. GitHub Actions also runs the PostgreSQL/pgvector integration test, Java tests, frontend checks and a real Ollama embedding-model smoke test.
