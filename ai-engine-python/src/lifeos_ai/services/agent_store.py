@@ -55,7 +55,7 @@ class AgentStore:
                    WHERE id=%s AND user_id=%s
                    RETURNING id,goal,requested_agents,status,result,pending_approval,error_message,
                              created_at,updated_at""",
-                (status, json.dumps(result) if result is not None else None,
+                (status, json.dumps(result, default=str) if result is not None else None,
                  json.dumps(pending_approval) if pending_approval is not None else None,
                  error_message, run_id, user_id),
             ).fetchone()
