@@ -1,0 +1,6 @@
+{"id":"rag-001","question":"How do I create a daily plan?","retrievedDocumentIds":["planner-guide","tasks-guide","memory-guide"],"relevantDocumentIds":["planner-guide"],"k":3}
+{"id":"rag-002","question":"How are uploaded documents searched?","retrievedDocumentIds":["memory-guide","rag-guide","planner-guide"],"relevantDocumentIds":["rag-guide"],"k":3}
+{"id":"rag-003","question":"How does the agent request approval?","retrievedDocumentIds":["agent-guide","security-guide","planner-guide"],"relevantDocumentIds":["agent-guide","security-guide"],"k":3}
+{"id":"rag-004","question":"How can I inspect productivity predictions?","retrievedDocumentIds":["ml-guide","planner-guide","rag-guide"],"relevantDocumentIds":["ml-guide"],"k":3}
+{"id":"rag-005","question":"How do I remove a saved memory?","retrievedDocumentIds":["memory-guide","security-guide","agent-guide"],"relevantDocumentIds":["memory-guide"],"k":3}
+{"id":"rag-006","question":"Which models run locally?","retrievedDocumentIds":["model-guide","rag-guide","planner-guide"],"relevantDocumentIds":["model-guide"],"k":3}

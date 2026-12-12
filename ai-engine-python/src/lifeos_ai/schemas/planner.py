@@ -1,9 +1,15 @@
 """Validated planner request and structured response contracts."""
+
 from datetime import date, datetime
 from typing import Annotated, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
 from lifeos_ai.schemas.task_interpretation import Priority
+
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=2000)]
+
+
 class PlannerTaskInput(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="forbid")
     id: str | None = None
@@ -13,6 +19,8 @@ class PlannerTaskInput(BaseModel):
     due_at: datetime | None = Field(default=None, alias="dueAt")
     estimated_minutes: int = Field(default=30, alias="estimatedMinutes", ge=5, le=1440)
     status: Literal["TODO", "IN_PROGRESS"] = "TODO"
+
+
 class PlannerRequest(BaseModel):
     model_config = ConfigDict(populate_by_name=True, extra="forbid")
     user_context: dict[str, str | int | bool] = Field(default_factory=dict, alias="userContext")
@@ -21,6 +29,8 @@ class PlannerRequest(BaseModel):
     planning_date: date = Field(alias="planningDate")
     available_minutes: int = Field(default=420, alias="availableMinutes", ge=30, le=960)
     timezone: str = "UTC"
+
+
 class PlannedTask(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
     source_task_id: str | None = Field(default=None, alias="sourceTaskId")
@@ -32,6 +42,8 @@ class PlannedTask(BaseModel):
     start_at: datetime | None = Field(default=None, alias="startAt")
     end_at: datetime | None = Field(default=None, alias="endAt")
     rationale: str = Field(min_length=3, max_length=500)
+
+
 class PlannerResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
     model: str

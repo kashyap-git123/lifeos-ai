@@ -1,12 +1,15 @@
 """Safe text extraction for supported document formats."""
+
+import re
 from io import BytesIO
 from pathlib import PurePath
-import re
+
 from docx import Document as DocxDocument
-from pypdf import PdfReader
 from fastapi import HTTPException
+from pypdf import PdfReader
 
 MAX_EXTRACTED_CHARS = 2_000_000
+
 
 def extract_text(filename: str, raw: bytes) -> str:
     suffix = PurePath(filename).suffix.lower()
@@ -22,7 +25,9 @@ def extract_text(filename: str, raw: bytes) -> str:
             document = DocxDocument(BytesIO(raw))
             text = "\n".join(p.text for p in document.paragraphs)
             for table in document.tables:
-                text += "\n" + "\n".join(" | ".join(c.text for c in row.cells) for row in table.rows)
+                text += "\n" + "\n".join(
+                    " | ".join(c.text for c in row.cells) for row in table.rows
+                )
         else:
             raise HTTPException(415, "Only PDF, DOCX and TXT files are supported")
     except HTTPException:
@@ -37,6 +42,7 @@ def extract_text(filename: str, raw: bytes) -> str:
     if len(text) > MAX_EXTRACTED_CHARS:
         raise HTTPException(413, "Extracted document text exceeds the 2 MB text limit")
     return text
+
 
 def chunk_text(text: str, chunk_size: int = 1000, overlap: int = 150) -> list[str]:
     if chunk_size < 200 or overlap < 0 or overlap >= chunk_size:

@@ -1,0 +1,8 @@
+{"instruction":"Classify this task priority: Submit the production incident report before the 5 PM deadline.","output":"URGENT"}
+{"instruction":"Classify this task priority: Review the optional reading list sometime next month.","output":"LOW"}
+{"instruction":"Extract a concise task title: Please prepare the sprint demo slides for Friday.","output":"Prepare sprint demo slides"}
+{"instruction":"Extract a concise task title: I need to call the dentist tomorrow morning.","output":"Call the dentist"}
+{"instruction":"Summarize this meeting decision: The team agreed to freeze API changes until the release candidate passes tests.","output":"Freeze API changes until the release candidate passes tests"}
+{"instruction":"Classify this task priority: Fix the failing login flow blocking all new registrations.","output":"URGENT"}
+{"instruction":"Extract a concise task title: Organize the notes from the architecture review.","output":"Organize architecture review notes"}
+{"instruction":"Classify this task priority: Update the personal reading tracker when convenient.","output":"LOW"}

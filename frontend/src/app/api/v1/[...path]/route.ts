@@ -22,16 +22,21 @@ async function proxy(request: NextRequest, context: RouteContext) {
     const upstream = await fetch(url, { method: request.method, headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer(),
       cache: "no-store", signal: AbortSignal.timeout(15000) });
-    let loginPayload: { data?: { accessToken?: unknown; expiresIn?: unknown; [key: string]: unknown }; [key: string]: unknown } | null = null;
-    if (endpoint === "auth/login" && upstream.ok) loginPayload = await upstream.clone().json().catch(() => null) as typeof loginPayload;
+    let loginPayload: Record<string, unknown> | null = null;
+    if (endpoint === "auth/login" && upstream.ok)
+      loginPayload = await upstream.clone().json().catch(() => null) as Record<string, unknown> | null;
     const responseHeaders = new Headers();
     const contentType = upstream.headers.get("content-type");
     if (contentType) responseHeaders.set("content-type", contentType);
     responseHeaders.set("Cache-Control", "no-store");
-    const accessToken = loginPayload?.data?.accessToken;
-    if (typeof accessToken === "string" && accessToken.length > 0 && loginPayload?.data) {
-      const { accessToken: _token, ...safeData } = loginPayload.data;
-      const expires = loginPayload.data.expiresIn;
+    const loginData = loginPayload?.data;
+    const accessToken = typeof loginData === "object" && loginData !== null
+      ? (loginData as Record<string, unknown>).accessToken
+      : undefined;
+    if (typeof accessToken === "string" && accessToken.length > 0 && typeof loginData === "object" && loginData !== null) {
+      const safeData = { ...(loginData as Record<string, unknown>) };
+      delete safeData.accessToken;
+      const expires = (loginData as Record<string, unknown>).expiresIn;
       const seconds = typeof expires === "number" && Number.isFinite(expires) ? expires : 900;
       const response = NextResponse.json({ ...loginPayload, data: safeData }, { status: upstream.status, headers: responseHeaders });
       response.cookies.set("lifeos_access_token", accessToken, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: Math.max(60, Math.min(seconds, 86400)) });
