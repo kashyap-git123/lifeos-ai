@@ -54,7 +54,7 @@ class KnowledgeControllerIntegrationTests {
                         .with(user("knowledge@example.com")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.id").value(11));
-        verify(knowledge).upload(eq(ownerId), eq("notes.txt"), anyString(), any(byte[].class));
+        verify(knowledge).upload(eq(ownerId), eq("notes.txt"), any(byte[].class));
     }
 
     @Test
