@@ -2,12 +2,14 @@ import logging
 from fastapi import FastAPI
 from lifeos_ai.api.routes.health import router as health_router
 from lifeos_ai.api.routes.task_interpretation import router as task_router
+from lifeos_ai.api.routes.planner import router as planner_router
+from lifeos_ai.api.routes.evaluation import router as evaluation_router
 from lifeos_ai.core.config import get_settings
 def create_app()->FastAPI:
- settings=get_settings(); logging.basicConfig(level=getattr(logging,settings.log_level.upper(),logging.INFO))
- app=FastAPI(title="LifeOS AI Service",description="Internal AI capabilities for LifeOS AI",version="0.1.0",docs_url="/docs" if settings.environment=="development" else None,redoc_url="/redoc" if settings.environment=="development" else None,openapi_url="/openapi.json" if settings.environment=="development" else None)
- app.include_router(health_router); app.include_router(task_router)
+ settings=get_settings();logging.basicConfig(level=getattr(logging,settings.log_level.upper(),logging.INFO))
+ app=FastAPI(title="LifeOS AI Service",description="Internal AI capabilities for LifeOS AI",version="0.2.0",docs_url="/docs" if settings.environment=="development" else None,redoc_url="/redoc" if settings.environment=="development" else None,openapi_url="/openapi.json" if settings.environment=="development" else None)
+ app.include_router(health_router);app.include_router(task_router);app.include_router(planner_router);app.include_router(evaluation_router)
  @app.get("/",include_in_schema=False)
- def root()->dict[str,str]: return {"service":settings.service_name,"status":"UP"}
+ def root()->dict[str,str]:return {"service":settings.service_name,"status":"UP"}
  return app
 app=create_app()
