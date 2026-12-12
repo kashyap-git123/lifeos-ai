@@ -53,7 +53,7 @@ def observe_model_call(operation: str, model: str, input_text: str = "") -> Iter
             "output_tokens_estimated": estimate_tokens(output_text),
             "input_tokens": result.get("input_tokens"),
             "output_tokens": result.get("output_tokens"),
-            "success": bool(result.get("success", True)),
+            "success": bool(result.get("success", False)),
         })
 
 
