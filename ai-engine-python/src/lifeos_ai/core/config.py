@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     planner_timezone: str = "Asia/Kolkata"
     planner_workday_start: str = "09:00"
     planner_workday_end: str = "17:00"
+    mcp_servers_json: str = "[]"
 
 
 @lru_cache(maxsize=1)

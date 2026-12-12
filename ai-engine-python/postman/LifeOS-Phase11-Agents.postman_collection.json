@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "LifeOS AI - Phase 11 Agents and Research",
+    "description": "Authenticated Spring Boot agent gateway. Set baseUrl and accessToken after login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "accessToken", "value": "REPLACE_WITH_JWT"},
+    {"key": "runId", "value": "REPLACE_WITH_AGENT_RUN_UUID"}
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key": "token", "value": "{{accessToken}}", "type": "string"}]
+  },
+  "item": [
+    {"name": "Start supervisor workflow", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"goal\":\"Review my open tasks and research my uploaded project notes. Propose missing action items.\",\"agents\":[\"task\",\"knowledge\",\"research\"]}"}, "url": "{{baseUrl}}/api/v1/agents/runs"}},
+    {"name": "List agent history", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/agents/runs"}},
+    {"name": "Get agent run and events", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/agents/runs/{{runId}}"}},
+    {"name": "Approve proposed actions", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"approved\":true,\"reason\":\"I reviewed these task proposals.\"}"}, "url": "{{baseUrl}}/api/v1/agents/runs/{{runId}}/approval"}},
+    {"name": "Reject proposed actions", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"approved\":false,\"reason\":\"Do not create these tasks.\"}"}, "url": "{{baseUrl}}/api/v1/agents/runs/{{runId}}/approval"}},
+    {"name": "List configured MCP tools", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/agents/mcp/tools"}}
+  ]
+}

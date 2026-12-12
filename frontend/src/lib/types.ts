@@ -20,3 +20,19 @@ export type KnowledgeAnswer = { answer: string; citations: KnowledgeCitation[]; 
 export type Conversation = { id: number; title: string; created_at: string; updated_at: string };
 export type ChatMessage = { id: number; role: "USER" | "ASSISTANT" | "SYSTEM"; content: string; created_at: string };
 export type Memory = { id: number; memory_type: "SHORT_TERM" | "LONG_TERM" | "SEMANTIC" | "EPISODIC"; content: string; category: string; confidence: number; active: boolean; created_at: string; updated_at: string };
+
+export type AgentWorker = "task" | "knowledge" | "research";
+export type AgentRunEvent = { id: number; event_type: string; node_name: string; message: string; payload: Record<string, unknown>; created_at: string };
+export type AgentRun = {
+  id: string;
+  goal: string;
+  requested_agents: AgentWorker[];
+  status: "PENDING" | "RUNNING" | "WAITING_APPROVAL" | "COMPLETED" | "REJECTED" | "FAILED";
+  result?: Record<string, unknown> | null;
+  pending_approval?: { actions?: Array<{ action_key: string; action_type: string; payload: Record<string, unknown> }>; [key: string]: unknown } | null;
+  error_message?: string | null;
+  created_at: string;
+  updated_at: string;
+  events: AgentRunEvent[];
+};
+export type MCPToolSummary = { server: string; tool: string; description: string; input_schema: Record<string, unknown> };
