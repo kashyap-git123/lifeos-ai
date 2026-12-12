@@ -1,5 +1,6 @@
 """Durable agent runs, event history and idempotent approved task actions."""
 import json
+from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -79,6 +80,10 @@ class AgentStore:
         if priority not in {"LOW", "MEDIUM", "HIGH", "URGENT"}:
             priority = "MEDIUM"
         due_at = payload.get("due_at")
+        if isinstance(due_at, str) and due_at:
+            due_at = datetime.fromisoformat(due_at.replace("Z", "+00:00"))
+            if due_at.tzinfo is None:
+                raise ValueError("Approved task deadlines must include a timezone.")
         description = str(payload.get("description") or "")[:10000] or None
         with connection() as conn:
             existing = conn.execute(
@@ -91,13 +96,23 @@ class AgentStore:
             if existing and existing["status"] == "REJECTED":
                 return {"status": "REJECTED"}
             if not existing:
-                conn.execute(
+                inserted = conn.execute(
                     """INSERT INTO agent_actions(run_id,user_id,action_key,action_type,payload,status)
                        SELECT id,user_id,%s,'CREATE_TASK',%s::jsonb,'PENDING'
                        FROM agent_runs WHERE id=%s AND user_id=%s
-                       ON CONFLICT(run_id,action_key) DO NOTHING""",
+                       ON CONFLICT(run_id,action_key) DO NOTHING
+                       RETURNING id""",
                     (action_key, json.dumps(payload), run_id, user_id),
-                )
+                ).fetchone()
+                if not inserted:
+                    existing = conn.execute(
+                        """SELECT status,result FROM agent_actions
+                           WHERE run_id=%s AND user_id=%s AND action_key=%s FOR UPDATE""",
+                        (run_id, user_id, action_key),
+                    ).fetchone()
+                    if existing and existing["status"] == "EXECUTED":
+                        return existing["result"]
+                    raise RuntimeError("This agent action is already being processed.")
             task = conn.execute(
                 """INSERT INTO tasks(user_id,title,description,status,priority,due_at,created_at,updated_at)
                    SELECT user_id,%s,%s,'TODO',%s,%s,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
