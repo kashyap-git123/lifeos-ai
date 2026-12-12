@@ -33,11 +33,18 @@ public class KnowledgeClient {
             @Override public String getFilename() { return filename; }
         };
         var fileHeaders = new HttpHeaders();
-        fileHeaders.setContentType(MediaType.parseMediaType(contentType));
+        fileHeaders.setContentType(MediaType.APPLICATION_OCTET_STREAM);
         var multipart = new LinkedMultiValueMap<String, Object>();
         multipart.add("file", new HttpEntity<>(resource, fileHeaders));
-        return post("/internal/v1/knowledge/documents?user_id=" + userId, multipart,
-                MediaType.MULTIPART_FORM_DATA, new ParameterizedTypeReference<>() {});
+        requireToken();
+        try {
+            return client.post().uri("/internal/v1/knowledge/documents?user_id=" + userId)
+                    .header("X-Internal-Service-Token", internalToken)
+                    .contentType(MediaType.MULTIPART_FORM_DATA).body(multipart)
+                    .retrieve().body(new ParameterizedTypeReference<>() {});
+        } catch (RestClientException exception) {
+            throw unavailable(exception);
+        }
     }
 
     public List<Map<String, Object>> list(long userId) {
@@ -46,40 +53,26 @@ public class KnowledgeClient {
             return client.get().uri("/internal/v1/knowledge/documents?user_id=" + userId)
                     .header("X-Internal-Service-Token", internalToken)
                     .retrieve().body(new ParameterizedTypeReference<>() {});
-        } catch (RestClientException exception) {
-            throw unavailable(exception);
-        }
+        } catch (RestClientException exception) { throw unavailable(exception); }
     }
 
     public void delete(long userId, long documentId) {
         requireToken();
         try {
             client.delete().uri("/internal/v1/knowledge/documents/" + documentId + "?user_id=" + userId)
-                    .header("X-Internal-Service-Token", internalToken)
-                    .retrieve().toBodilessEntity();
-        } catch (RestClientException exception) {
-            throw unavailable(exception);
-        }
+                    .header("X-Internal-Service-Token", internalToken).retrieve().toBodilessEntity();
+        } catch (RestClientException exception) { throw unavailable(exception); }
     }
 
     public Map<String, Object> query(long userId, String query, int topK, boolean multiHop) {
-        var payload = Map.<String, Object>of(
-                "user_id", userId, "query", query, "top_k", topK, "multi_hop", multiHop);
-        return post("/internal/v1/knowledge/query", payload, MediaType.APPLICATION_JSON,
-                new ParameterizedTypeReference<>() {});
-    }
-
-    private <T> T post(String path, Object payload, MediaType mediaType,
-                       ParameterizedTypeReference<T> responseType) {
+        var payload = Map.<String, Object>of("query", query, "top_k", topK, "multi_hop", multiHop);
         requireToken();
         try {
-            return client.post().uri(path)
+            return client.post().uri("/internal/v1/knowledge/query?user_id=" + userId)
                     .header("X-Internal-Service-Token", internalToken)
-                    .contentType(mediaType).body(payload)
-                    .retrieve().body(responseType);
-        } catch (RestClientException exception) {
-            throw unavailable(exception);
-        }
+                    .contentType(MediaType.APPLICATION_JSON).body(payload)
+                    .retrieve().body(new ParameterizedTypeReference<>() {});
+        } catch (RestClientException exception) { throw unavailable(exception); }
     }
 
     private void requireToken() {
