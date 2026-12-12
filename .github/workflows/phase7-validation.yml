@@ -27,8 +27,7 @@ jobs:
       - name: Run Maven tests
         working-directory: backend-java
         run: |
-          chmod +x mvnw
-          ./mvnw --batch-mode --no-transfer-progress test
+          mvn --batch-mode --no-transfer-progress test
 
   frontend-build:
     name: Frontend checks
