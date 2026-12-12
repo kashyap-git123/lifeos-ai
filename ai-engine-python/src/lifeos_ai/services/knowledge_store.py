@@ -141,9 +141,10 @@ def rerank(query: str, rows: list[dict], limit: int) -> list[dict]:
 
 def to_citations(rows: list[dict]) -> list[Citation]:
     citations = []
-    for row in rows:
+    for source_index, row in enumerate(rows, start=1):
         metadata = row.get("metadata") or {}
         citations.append(Citation(
+            source_index=source_index,
             document_id=int(row["document_id"]),
             filename=row["filename"],
             title=row["title"],
