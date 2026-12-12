@@ -60,6 +60,8 @@ class KnowledgeRag:
                 response.raise_for_status()
                 raw = response.json()["message"]["content"]
             generated = json.loads(raw)
+            if not isinstance(generated, dict):
+                raise ValueError("The answer model must return a JSON object.")
             answer = str(generated.get("answer", "")).strip()
             used = {int(value) for value in generated.get("used_citations", []) if str(value).isdigit()}
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
@@ -91,10 +93,10 @@ class KnowledgeRag:
             request.model_copy(update={"query": request.query + "\nContext to verify: " + first.answer,
                                        "multi_hop": False}),
         )
-        merged = {citation.chunk_id: citation for citation in first.citations + second.citations}
+        final_citations = second.citations if second.citations else first.citations
         return KnowledgeAnswer(
             answer=second.answer if second.citations else first.answer,
-            citations=list(merged.values())[:request.top_k],
+            citations=final_citations[:request.top_k],
             retrieval={**second.retrieval, "multi_hop_passes": 2},
             warnings=["Experimental two-pass retrieval; review both the answer and its cited excerpts."],
         )
