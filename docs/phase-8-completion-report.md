@@ -40,7 +40,7 @@ Internal endpoints require `X-Internal-Service-Token` matching `LIFEOS_INTERNAL_
 The gateway estimates input tokens with a conservative character-count heuristic (approximately four characters per token) and preflights against `LIFEOS_OLLAMA_NUM_CTX`. The configured context window is passed to Ollama as `num_ctx`. This is explicitly an estimate, not the exact Qwen tokenizer count.
 
 ## Verification — GitHub Actions
-Successful run: [Phase 8 validation #48976892750](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48976892750).
+Successful run: [Phase 8 validation #48976892750](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48977041187).
 
 - Python AI service: **30 passed**.
 - Java 21 backend: **12 passed, 0 failures, 0 errors**.
