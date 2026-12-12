@@ -53,6 +53,8 @@ def test_document_crud_and_search_are_isolated_by_user():
         assert store.list_documents(user_a)[0]["id"] in created_ids
         assert store.vector_search(user_a, vector, 5)[0]["document_id"] == first["id"]
         assert store.keyword_search(user_a, "pgvector retrieval", 5)[0]["document_id"] == first["id"]
+        # BM25 must still return matching terms for a one-document user corpus.
+        assert store.keyword_search(user_b, "pgvector retrieval", 5)[0]["document_id"] == other["id"]
         assert all(row["document_id"] != other["id"] for row in store.vector_search(user_a, vector, 5))
         assert store.delete_document(user_a, first["id"]) is True
         assert store.delete_document(user_a, other["id"]) is False
