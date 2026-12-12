@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { Activity, BrainCircuit, LoaderCircle, RefreshCw, TrendingUp } from "lucide-react";
 import { api } from "@/lib/api";
 import type {
@@ -39,7 +40,7 @@ export default function InsightsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadInsights() {
+  const loadInsights = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -65,7 +66,7 @@ export default function InsightsPage() {
     setFeatures(current => ({ ...current, [key]: value }));
   }
 
-  async function predict(event: React.FormEvent<HTMLFormElement>) {
+  async function predict(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError("");
