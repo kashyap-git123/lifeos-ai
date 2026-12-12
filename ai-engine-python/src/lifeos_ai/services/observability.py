@@ -67,6 +67,7 @@ def observability_summary() -> dict:
         events = list(_EVENTS)
     model_events = [item for item in events if item.get("kind") == "model"]
     http_events = [item for item in events if item.get("kind") == "http"]
+    retrieval_events = [item for item in events if item.get("kind") == "retrieval"]
     latencies = sorted(float(item.get("latency_ms", 0)) for item in model_events)
     def percentile(values: list[float], p: float) -> float:
         if not values:
@@ -74,6 +75,8 @@ def observability_summary() -> dict:
         return round(values[min(len(values) - 1, int((len(values) - 1) * p))], 2)
     return {
         "event_count": len(events), "model_call_count": len(model_events), "http_request_count": len(http_events),
+        "retrieval_call_count": len(retrieval_events),
+        "retrieved_chunk_count": sum(int(item.get("returned_chunks", 0)) for item in retrieval_events),
         "model_latency_ms": {"p50": percentile(latencies, .50), "p95": percentile(latencies, .95),
                              "average": round(sum(latencies) / len(latencies), 2) if latencies else 0.0},
         "estimated_input_tokens": sum(int(item.get("input_tokens_estimated", 0)) for item in model_events),
