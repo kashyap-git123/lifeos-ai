@@ -28,7 +28,7 @@ public class KnowledgeClient {
         this.internalToken = internalToken;
     }
 
-    public Map<String, Object> upload(long userId, String filename, String contentType, byte[] bytes) {
+    public Map<String, Object> upload(long userId, String filename, byte[] bytes) {
         var resource = new ByteArrayResource(bytes) {
             @Override public String getFilename() { return filename; }
         };
