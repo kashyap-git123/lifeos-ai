@@ -63,7 +63,7 @@ The Phase 11 GitHub Actions workflow runs:
 - Java 21 Spring integration tests for authenticated gateway and server-derived ownership.
 - Frontend TypeScript typecheck, ESLint and Next.js production build.
 
-Final CI counts and workflow link are recorded after the final PR head passes.
+Final validation passed on commit `3c726af2023ac95635048ecf93e97d5c3dc8bd72` (workflow run [48981755430](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48981755430)): Python **74 passed**, including live PostgreSQL 17/pgvector agent ownership, action idempotency and a durable LangGraph checkpoint/approval/resume test across two separate PostgreSQL connections; Java 21 **26 tests passed, 0 failures**; frontend TypeScript typecheck, ESLint and Next.js production build all passed. Phase 7, Phase 9 and Phase 10 regression workflows also passed on this commit.
 
 ## Limitations
 
