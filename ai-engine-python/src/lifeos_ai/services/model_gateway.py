@@ -24,3 +24,18 @@ class OllamaGateway:
   content=data.get("message",{}).get("content")
   if not isinstance(content,str) or not content.strip():raise ModelOutputError("Ollama returned an empty response.")
   return ModelResult(content,str(data.get("model",self.settings.ollama_model)),"ollama",estimate)
+
+def chat_json(prompt: str, system: str = "Return valid JSON only.") -> dict:
+ """Synchronous JSON-mode call for document Q&A and experimental query decomposition."""
+ settings = __import__("lifeos_ai.core.config", fromlist=["get_settings"]).get_settings()
+ try:
+  response = httpx.post(settings.ollama_base_url.rstrip("/")+"/api/chat",
+   json={"model":settings.ollama_model,"stream":False,"format":"json","messages":[{"role":"system","content":system},{"role":"user","content":prompt}],"options":{"num_ctx":settings.ollama_num_ctx,"temperature":0.1}},
+   timeout=settings.ollama_timeout_seconds)
+  response.raise_for_status()
+  import json
+  payload=json.loads(response.json().get("message",{}).get("content",""))
+  if not isinstance(payload,dict): raise ValueError("Expected JSON object")
+  return payload
+ except (httpx.HTTPError,ValueError,TypeError) as exc:
+  raise ModelUnavailable("Local Ollama JSON generation is unavailable.") from exc

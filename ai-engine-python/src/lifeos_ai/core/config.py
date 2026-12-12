@@ -7,10 +7,13 @@ class Settings(BaseSettings):
     environment: str = "development"
     log_level: str = "INFO"
     internal_api_token: str | None = None
+    database_url: str | None = None
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen2.5:3b"
     ollama_timeout_seconds: float = 90.0
     ollama_num_ctx: int = 8192
+    embedding_model: str = "nomic-embed-text"
+    embedding_dimensions: int = 768
     planner_timezone: str = "UTC"
     planner_workday_start: str = "09:00"
     planner_workday_end: str = "17:00"

@@ -21,7 +21,7 @@ async function proxy(request: NextRequest, context: RouteContext) {
   try {
     const upstream = await fetch(url, { method: request.method, headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer(),
-      cache: "no-store", signal: AbortSignal.timeout(15000) });
+      cache: "no-store", signal: AbortSignal.timeout(120000) });
     let loginPayload: { data?: { accessToken?: unknown; expiresIn?: unknown; [key: string]: unknown }; [key: string]: unknown } | null = null;
     if (endpoint === "auth/login" && upstream.ok) loginPayload = await upstream.clone().json().catch(() => null) as typeof loginPayload;
     const responseHeaders = new Headers();

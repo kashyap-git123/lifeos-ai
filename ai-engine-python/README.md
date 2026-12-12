@@ -1,47 +1,23 @@
 # LifeOS AI — Python AI Service
 
-Internal FastAPI service for AI capabilities. Spring Boot calls this service; the browser/frontend must not call it directly.
+Internal FastAPI service. Spring Boot remains the public API and authentication authority. All AI endpoints require a shared internal service token.
 
-## Phase 5 scope
-- Reproducible virtual-environment scripts for Windows and macOS/Linux.
-- Modular FastAPI service with Pydantic v2 schemas.
-- Liveness and readiness endpoints.
-- Internal task interpretation endpoint with shared-secret authentication.
-- Pytest unit, API and Java-contract tests.
-- Java 21 HTTP smoke client for a live Java-to-FastAPI request.
+## Local setup
+1. Create and activate the virtual environment using scripts in `scripts/`.
+2. Copy `.env.example` to `.env`; configure a random internal token and PostgreSQL connection.
+3. Start the pgvector PostgreSQL service from `database/docker-compose.yml`.
+4. Run Flyway migrations through the Java backend.
+5. Install Ollama and run `ollama pull qwen2.5:3b` and `ollama pull nomic-embed-text`.
+6. Start the API with `bash scripts/run.sh` (or `scripts/run.ps1` on Windows).
 
-The interpreter is a deterministic rule-based baseline, not an LLM. Ollama, model gateway and richer extraction belong to Phase 8. Only explicit ISO dates are interpreted; relative dates are not guessed. Suggestions always require user confirmation and are never persisted by Python.
+## Capabilities
+- Health/readiness and internal task interpretation.
+- Phase 8 local Ollama planner and planner evaluation.
+- Phase 9 PDF, DOCX and TXT ingestion; text extraction and overlapping chunking; local embeddings; pgvector; semantic + BM25 hybrid retrieval; reciprocal-rank fusion; citations; retrieval evaluation and experimental multi-hop query expansion.
+- Phase 10 private conversation history and short/long/semantic/episodic memory with user-scoped retrieval, explicit update/delete and conservative model-assisted memory extraction.
 
-## Setup — Windows PowerShell
-```powershell
-cd ai-engine-python
-.\scripts\setup.ps1
-.\.venv\Scripts\Activate.ps1
-Copy-Item .env.example .env
-# Set LIFEOS_INTERNAL_API_TOKEN in .env to a random secret of at least 32 bytes.
-.\scripts\run.ps1
-```
-In another terminal, activate the environment and run `.\scripts\test.ps1`.
+## Security and data handling
+The Java backend authenticates the user and derives the database user ID from the authenticated principal. Python accepts that ID only in internal requests authenticated by `X-Internal-Service-Token`; do not expose internal routes publicly. Every database query filters by user_id. Never send document or memory content to a hosted model. Ollama runs locally. Uploaded PDF/DOCX/TXT files are limited to 20 MB. Scanned PDFs require OCR, which is not part of this phase.
 
-## Setup — macOS/Linux
-```bash
-cd ai-engine-python
-bash scripts/setup.sh
-source .venv/bin/activate
-cp .env.example .env
-# Set LIFEOS_INTERNAL_API_TOKEN in .env to a random secret of at least 32 bytes.
-bash scripts/run.sh
-```
-In another terminal run `bash scripts/test.sh`.
-
-## API
-- `GET /health/live`: process liveness.
-- `GET /health/ready`: ready only when internal service authentication is configured.
-- `POST /internal/v1/tasks/interpret`: requires `X-Internal-Service-Token` and JSON `{ "userContext": { "userId": 101 }, "text": "Finish the API assignment by 2027-01-15 and make it high priority" }`.
-
-Response shape: `{ "suggestions": [{ "title": "Finish the API assignment", "description": null, "priority": "HIGH", "dueAt": "2027-01-15T23:59:00Z", "confidence": 0.78 }], "requiresConfirmation": true }`.
-
-Java remains authoritative for user authentication, authorization and task persistence. Java must construct `userContext` from its authenticated principal; never trust a frontend-supplied user ID. Never commit `.env` or real service tokens.
-
-## Java-to-Python smoke test
-Start FastAPI, export the same `LIFEOS_INTERNAL_API_TOKEN` in the Java terminal, then run `bash scripts/test-java-integration.sh` (or the PowerShell equivalent). The test sends a real HTTP request from Java 21.
+## Testing
+Run `bash scripts/test.sh` (or `scripts/test.ps1`). Tests include service, route and isolation coverage; live PostgreSQL and Ollama integration tests require the local dependencies.
