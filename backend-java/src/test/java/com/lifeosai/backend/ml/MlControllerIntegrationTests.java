@@ -1,6 +1,6 @@
 package com.lifeosai.backend.ml;
 
-import com.lifeosai.backend.agents.service.AgentClient;
+import com.lifeosai.backend.ml.service.MlClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -23,7 +23,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class MlControllerIntegrationTests {
     @Autowired MockMvc mvc;
-    @MockitoBean AgentClient ai;
+    @MockitoBean MlClient ai;
 
     @Test
     void rejectsUnauthenticatedInsightsRequests() throws Exception {
