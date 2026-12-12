@@ -1,13 +1,14 @@
 """PostgreSQL/pgvector persistence and user-scoped hybrid retrieval."""
 import json
 import os
-from collections import defaultdict
+import re
 from contextlib import contextmanager
 from typing import Any
 
 import psycopg
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
+from rank_bm25 import BM25Okapi
 
 from lifeos_ai.schemas.knowledge import Citation
 from lifeos_ai.services.document_parser import ParsedChunk
@@ -25,6 +26,10 @@ def connection():
     with psycopg.connect(database_url(), row_factory=dict_row) as conn:
         register_vector(conn)
         yield conn
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]{2,}", text.lower())
 
 
 class KnowledgeStore:
@@ -88,17 +93,25 @@ class KnowledgeStore:
             ).fetchall()
 
     def keyword_search(self, user_id: int, query: str, limit: int) -> list[dict]:
+        """BM25Okapi ranking over this user's chunks; corpus never crosses user boundaries."""
         with connection() as conn:
-            return conn.execute(
+            rows = conn.execute(
                 """SELECT c.id AS chunk_id,c.document_id,c.chunk_index,c.content,c.metadata,
-                          d.filename,d.title,
-                          ts_rank_cd(c.search_vector, websearch_to_tsquery('english', %s)) AS keyword_score
+                          d.filename,d.title
                    FROM knowledge_chunks c JOIN knowledge_documents d ON d.id=c.document_id
                    WHERE c.user_id=%s AND d.user_id=%s
-                     AND c.search_vector @@ websearch_to_tsquery('english', %s)
-                   ORDER BY keyword_score DESC LIMIT %s""",
-                (query, user_id, user_id, query, limit),
+                   ORDER BY c.document_id,c.chunk_index LIMIT 10000""",
+                (user_id, user_id),
             ).fetchall()
+        if not rows:
+            return []
+        corpus = [_tokens(row["content"]) for row in rows]
+        query_terms = _tokens(query)
+        if not query_terms:
+            return []
+        scores = BM25Okapi(corpus).get_scores(query_terms)
+        ranked = sorted(zip(rows, scores, strict=True), key=lambda pair: pair[1], reverse=True)
+        return [dict(row, keyword_score=float(score)) for row, score in ranked[:limit] if score > 0]
 
 
 def reciprocal_rank_fusion(
@@ -115,9 +128,9 @@ def reciprocal_rank_fusion(
 
 
 def rerank(query: str, rows: list[dict], limit: int) -> list[dict]:
-    terms = {word.lower() for word in query.split() if len(word) > 2}
+    terms = set(_tokens(query))
     for row in rows:
-        content_terms = {word.lower().strip(".,:;!?()[]{}") for word in row["content"].split()}
+        content_terms = set(_tokens(row["content"]))
         overlap = len(terms & content_terms) / max(len(terms), 1)
         row["rerank_score"] = 0.75 * row["rrf_score"] + 0.25 * overlap
     return sorted(rows, key=lambda item: item["rerank_score"], reverse=True)[:limit]
