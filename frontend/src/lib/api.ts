@@ -1,4 +1,4 @@
-import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer, Conversation, ChatMessage, Memory } from "@/lib/types";
+import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer, Conversation, ChatMessage, Memory, AgentRun, AgentWorker, MCPToolSummary } from "@/lib/types";
 export class ApiError extends Error { constructor(message: string, public readonly status: number) { super(message); this.name = "ApiError"; } }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
  let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{...(typeof FormData!=="undefined"&&init?.body instanceof FormData?{}:{"Content-Type":"application/json"}),...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
@@ -36,5 +36,10 @@ export const api={
  createMemory:(content:string,memory_type:Memory["memory_type"],category:string)=>request<Memory>("/api/v1/memory/memories",{method:"POST",body:JSON.stringify({content,memory_type,category,confidence:1})}),
  searchMemories:(query:string)=>request<{memories:Memory[]}>("/api/v1/memory/memories/search",{method:"POST",body:JSON.stringify({query,limit:8})}),
  updateMemory:(id:number,changes:Partial<Pick<Memory,"content"|"memory_type"|"category"|"confidence"|"active">>)=>request<Memory>("/api/v1/memory/memories/"+id,{method:"PATCH",body:JSON.stringify(changes)}),
- deleteMemory:(id:number)=>request<void>("/api/v1/memory/memories/"+id,{method:"DELETE"})
+ deleteMemory:(id:number)=>request<void>("/api/v1/memory/memories/"+id,{method:"DELETE"}),
+ listAgentRuns:()=>request<AgentRun[]>("/api/v1/agents/runs"),
+ getAgentRun:(id:string)=>request<AgentRun>("/api/v1/agents/runs/"+encodeURIComponent(id)),
+ startAgentRun:(goal:string,agents:AgentWorker[])=>request<AgentRun>("/api/v1/agents/runs",{method:"POST",body:JSON.stringify({goal,agents})}),
+ approveAgentRun:(id:string,approved:boolean,reason?:string)=>request<AgentRun>("/api/v1/agents/runs/"+encodeURIComponent(id)+"/approval",{method:"POST",body:JSON.stringify({approved,reason})}),
+ mcpTools:()=>request<MCPToolSummary[]>("/api/v1/agents/mcp/tools")
 };
