@@ -189,3 +189,37 @@ All training data is synthetic. It is not your personal task history and the met
 Import `postman/LifeOS-Phase12-Traditional-ML.postman_collection.json` and set `baseUrl` and `accessToken` to test the authenticated dataset, metrics, prediction, SHAP explanation and cluster APIs. The collection also checks that unauthenticated access is rejected.
 
 Automated Phase 12 CI passed with 86 Python tests (including PostgreSQL/pgvector integration), Ruff, 30 Java tests and frontend typecheck/lint/production build. See `../docs/phase-12-completion-report.md` for the complete scope and limitations.
+
+
+## Phase 13 — Fine-tuning and Multimodal AI
+
+The internal FastAPI service now includes:
+- Transformer/causal-attention fundamentals and a reproducible PEFT LoRA training experiment against a small pretrained causal model.
+- A synthetic LifeOS instruction dataset with separate training and validation JSONL files.
+- Baseline-versus-LoRA held-out loss and perplexity evaluation.
+- Speech-to-text through faster-whisper, image OCR through Tesseract, and visual question answering through BLIP.
+- Meeting audio transcription plus extractive summary, decision candidates and action-item candidates. These remain suggestions requiring human review.
+
+### Optional dependencies and model setup
+
+Install the multimodal extra from this directory:
+
+    pip install -e '.[multimodal]'
+
+Install the Tesseract system executable and required language packs separately. The first use of faster-whisper and BLIP may download model weights; cache the models before running in an offline environment. The LoRA training default is Qwen2.5-0.5B-Instruct and can be replaced with a local model path.
+
+### Internal API
+
+All endpoints require the existing X-Internal-Service-Token and are under /internal/v1/multimodal:
+- GET /capabilities
+- POST /speech-to-text (multipart audio file)
+- POST /ocr (multipart image file; optional language)
+- POST /image-understanding (multipart image and question)
+- POST /meeting-summary (transcript JSON)
+- POST /meeting-from-audio (multipart audio file)
+
+The browser must call authenticated Spring Boot endpoints only. Keep the Python service private, enforce ownership and consent in Java, apply malware scanning and retention controls, and do not log raw media by default.
+
+### LoRA experiment
+
+See src/lifeos_ai/services/multimodal/finetuning/README.md and docs/phase-13-fine-tuning-multimodal-ai.md. Run the training and evaluation scripts from this directory. The bundled dataset is synthetic and tiny; metrics are engineering evidence only, not production model-quality claims. Audio/vision inference requires the optional dependencies and local model weights.
