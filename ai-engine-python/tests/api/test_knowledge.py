@@ -1,7 +1,3 @@
-from datetime import datetime, timezone
-
-from lifeos_ai.schemas.knowledge import KnowledgeAnswer
-
 
 def test_knowledge_endpoints_require_internal_token(client):
     response = client.get("/internal/v1/knowledge/documents?user_id=1")
