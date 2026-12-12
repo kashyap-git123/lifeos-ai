@@ -24,10 +24,11 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: maven
       - name: Run Maven tests
         working-directory: backend-java
         run: |
-          mvn --batch-mode --no-transfer-progress test
+          mvn -U --batch-mode --no-transfer-progress test
 
   frontend-build:
     name: Frontend checks
