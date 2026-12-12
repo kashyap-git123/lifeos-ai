@@ -144,7 +144,6 @@ async def create_plan(request: PlannerRequest, settings: Settings) -> PlannerRes
                 request.model_dump(by_alias=True, mode="json")
             )
             telemetry["output_text"] = result.content
-            telemetry["input_tokens"] = result.prompt_tokens_estimate
             telemetry["success"] = True
         raw = json.loads(result.content)
         if not isinstance(raw, dict):
