@@ -16,6 +16,7 @@ class DocumentResponse(BaseModel):
 
 
 class Citation(BaseModel):
+    source_index: int
     document_id: int
     filename: str
     title: str
