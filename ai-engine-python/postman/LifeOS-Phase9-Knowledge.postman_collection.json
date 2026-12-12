@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "LifeOS AI - Phase 9 Knowledge Brain",
+    "description": "Internal FastAPI endpoints for PDF/DOCX/TXT ingestion, hybrid retrieval, citations and RAG evaluation. Use a test account/user ID only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "aiBaseUrl", "value": "http://localhost:8000"},
+    {"key": "internalToken", "value": "replace-with-the-same-LIFEOS_INTERNAL_API_TOKEN"},
+    {"key": "userId", "value": "1"},
+    {"key": "documentId", "value": "1"},
+    {"key": "documentPath", "value": "./sample.txt"}
+  ],
+  "item": [
+    {
+      "name": "Upload document",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "X-Internal-Service-Token", "value": "{{internalToken}}"}],
+        "body": {"mode": "formdata", "formdata": [
+          {"key": "file", "type": "file", "src": "{{documentPath}}"}
+        ]},
+        "url": "{{aiBaseUrl}}/internal/v1/knowledge/documents?user_id={{userId}}"
+      }
+    },
+    {
+      "name": "List documents",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "X-Internal-Service-Token", "value": "{{internalToken}}"}],
+        "url": "{{aiBaseUrl}}/internal/v1/knowledge/documents?user_id={{userId}}"
+      }
+    },
+    {
+      "name": "Hybrid RAG query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "X-Internal-Service-Token", "value": "{{internalToken}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"query\": \"What do my documents say about the project architecture?\",\n  \"top_k\": 6,\n  \"multi_hop\": false\n}", "options": {"raw": {"language": "json"}}},
+        "url": "{{aiBaseUrl}}/internal/v1/knowledge/query?user_id={{userId}}"
+      }
+    },
+    {
+      "name": "Evaluate labelled RAG cases",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "X-Internal-Service-Token", "value": "{{internalToken}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"cases\": [\n    {\n      \"query\": \"What is vector search?\",\n      \"expected_document_ids\": [1],\n      \"retrieved_document_ids\": [1],\n      \"answer_has_citations\": true,\n      \"answer_supported\": true\n    }\n  ]\n}", "options": {"raw": {"language": "json"}}},
+        "url": "{{aiBaseUrl}}/internal/v1/knowledge/evaluate"
+      }
+    },
+    {
+      "name": "Delete document",
+      "request": {
+        "method": "DELETE",
+        "header": [{"key": "X-Internal-Service-Token", "value": "{{internalToken}}"}],
+        "url": "{{aiBaseUrl}}/internal/v1/knowledge/documents/{{documentId}}?user_id={{userId}}"
+      }
+    }
+  ]
+}
