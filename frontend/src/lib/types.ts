@@ -14,5 +14,5 @@ export type PlannedTask = { sourceTaskId?: string | null; title: string; descrip
 export type PlannerPlanResponse = { model: string; provider: string; generatedAt: string; estimatedInputTokens: number; tasks: PlannedTask[]; summary: string; requiresConfirmation: boolean; warnings: string[] };
 
 export type KnowledgeDocument = { id: number; filename: string; title: string; content_type: string; status: "READY" | "PROCESSING" | "FAILED"; chunk_count: number; created_at: string };
-export type KnowledgeCitation = { document_id: number; filename: string; title: string; chunk_id: number; chunk_index: number; page?: number | null; quote: string; relevance: number };
+export type KnowledgeCitation = { source_index: number; document_id: number; filename: string; title: string; chunk_id: number; chunk_index: number; page?: number | null; quote: string; relevance: number };
 export type KnowledgeAnswer = { answer: string; citations: KnowledgeCitation[]; retrieval: Record<string, string | number>; requires_review: boolean; warnings: string[] };
