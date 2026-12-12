@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
@@ -83,6 +84,11 @@ public class KnowledgeClient {
     }
 
     private ResponseStatusException unavailable(RestClientException exception) {
+        if (exception instanceof RestClientResponseException response
+                && response.getStatusCode().is4xxClientError()) {
+            return new ResponseStatusException(response.getStatusCode(),
+                    "The knowledge service rejected the request. Check the file type, size or document ID.", exception);
+        }
         return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "The private knowledge service is unavailable. Check Python, PostgreSQL and Ollama.", exception);
     }
