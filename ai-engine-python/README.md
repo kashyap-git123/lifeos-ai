@@ -116,4 +116,4 @@ Internal endpoints are documented in `docs/api-design/phase-9-knowledge-api.md`.
 
 The labelled evaluation endpoint reports Recall@K, citation rate and human-labelled support rate. It does not autonomously prove factual correctness. The reranker is a lightweight term-overlap baseline rather than a trained cross-encoder. BM25 scans up to 10,000 chunks per user. Text-based PDFs are supported; OCR for scanned PDFs is not included. Multi-hop is experimental. Verify important claims against the returned excerpts.
 
-Run the Python test suite with `bash scripts/test.sh`. GitHub Actions also runs the PostgreSQL/pgvector integration test, Java tests, frontend checks and a real Ollama embedding-model smoke test.
+Run the Python test suite with `python -m pytest -q` from `ai-engine-python`. GitHub Actions also runs the live PostgreSQL/pgvector integration test, Java tests, frontend checks and a real Ollama embedding-model smoke test.
