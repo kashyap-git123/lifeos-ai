@@ -22,6 +22,23 @@ concurrency:
 jobs:
   python-evaluation:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: lifeos
+          POSTGRES_USER: lifeos
+          POSTGRES_PASSWORD: lifeos-test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lifeos -d lifeos"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      LIFEOS_DATABASE_URL: postgresql://lifeos:lifeos-test-password@localhost:5432/lifeos
+      LIFEOS_AGENT_SCHEMA_ENABLED: "1"
     defaults:
       run:
         working-directory: ai-engine-python
