@@ -49,9 +49,23 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      - name: Configure Maven Central mirror
+        run: |
+          cat > /tmp/maven-settings.xml <<'EOF'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <name>Google-hosted Maven Central mirror</name>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+                <mirrorOf>central</mirrorOf>
+              </mirror>
+            </mirrors>
+          </settings>
+          EOF
       - name: Run Maven tests
         working-directory: backend-java
-        run: mvn -U --batch-mode --no-transfer-progress test
+        run: mvn --settings /tmp/maven-settings.xml -U --batch-mode --no-transfer-progress test
 
   frontend-build:
     name: Frontend checks
