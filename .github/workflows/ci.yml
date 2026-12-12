@@ -42,3 +42,18 @@ jobs:
    - run: npm run build
    - run: npx playwright install --with-deps chromium
    - run: npm run test:e2e
+
+ security:
+  runs-on: ubuntu-latest
+  steps:
+   - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+   - name: Scan dependencies, configuration and secrets with Trivy
+     run: |
+      docker run --rm \
+       -v "${GITHUB_WORKSPACE}:/work" \
+       aquasec/trivy:0.77.0 fs \
+       --scanners vuln,misconfig,secret \
+       --severity HIGH,CRITICAL \
+       --ignore-unfixed \
+       --exit-code 1 \
+       /work
