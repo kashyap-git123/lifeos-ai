@@ -1,4 +1,4 @@
-import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary } from "@/lib/types";
+import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse } from "@/lib/types";
 export class ApiError extends Error { constructor(message: string, public readonly status: number) { super(message); this.name = "ApiError"; } }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
  let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
@@ -21,5 +21,6 @@ export const api={
  updateTask:(id:number,task:TaskInput&{status:string})=>request<Task>("/api/v1/tasks/"+id,{method:"PUT",body:JSON.stringify(task)}),
  updateTaskStatus:(id:number,status:string)=>request<Task>("/api/v1/tasks/"+id+"/status",{method:"PATCH",body:JSON.stringify({status})}),
  deleteTask:(id:number)=>request<void>("/api/v1/tasks/"+id,{method:"DELETE"}),
- interpretTask:(text:string)=>request<TaskInterpretation>("/api/v1/ai/task-interpretations",{method:"POST",body:JSON.stringify({text})})
+ interpretTask:(text:string)=>request<TaskInterpretation>("/api/v1/ai/task-interpretations",{method:"POST",body:JSON.stringify({text})}),
+ createPlan:(plan:PlannerPlanRequest)=>request<PlannerPlanResponse>("/api/v1/planner/plan",{method:"POST",body:JSON.stringify(plan)})
 };
