@@ -50,6 +50,12 @@ jobs:
           cache: pip
           cache-dependency-path: ai-engine-python/pyproject.toml
       - run: python -m pip install -e ".[dev]"
+      - name: Install PostgreSQL client and apply existing schema migrations
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql-client
+          for migration in ../backend-java/src/main/resources/db/migration/V1__create_core_schema.sql ../backend-java/src/main/resources/db/migration/V2__enable_pgvector.sql ../backend-java/src/main/resources/db/migration/V3__create_knowledge_base.sql ../backend-java/src/main/resources/db/migration/V4__personal_ai_memory.sql ../backend-java/src/main/resources/db/migration/V5__ai_agent_runs.sql; do
+            psql "$LIFEOS_DATABASE_URL" -v ON_ERROR_STOP=1 -f "$migration"
+          done
       - run: python -m pytest -q
         env:
           LIFEOS_INTERNAL_API_TOKEN: phase14-ci-token
@@ -87,7 +93,7 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
+      - run: npm install --no-audit --no-fund --no-package-lock
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
