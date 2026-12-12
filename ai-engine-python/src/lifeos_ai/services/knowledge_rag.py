@@ -7,7 +7,7 @@ from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.knowledge import KnowledgeAnswer, KnowledgeQueryRequest
 from lifeos_ai.services.knowledge_embeddings import EmbeddingUnavailable, OllamaEmbeddings
 from lifeos_ai.services.knowledge_store import KnowledgeStore, reciprocal_rank_fusion, rerank, to_citations
-from lifeos_ai.services.observability import observe_model_call
+from lifeos_ai.services.observability import observe_model_call, record_event
 
 
 class AnswerUnavailable(RuntimeError):
@@ -27,6 +27,8 @@ class KnowledgeRag:
         vector_rows = self.store.vector_search(user_id, vectors[0], max(top_k * 4, 20))
         keyword_rows = self.store.keyword_search(user_id, query, max(top_k * 4, 20))
         fused = reciprocal_rank_fusion(vector_rows, keyword_rows)
+        record_event({"kind": "retrieval", "operation": "hybrid-rag", "vector_candidates": len(vector_rows),
+                      "keyword_candidates": len(keyword_rows), "fused_candidates": len(fused), "returned_chunks": min(top_k, len(fused))})
         return rerank(query, fused, top_k)
 
     async def ask(self, user_id: int, request: KnowledgeQueryRequest) -> KnowledgeAnswer:
