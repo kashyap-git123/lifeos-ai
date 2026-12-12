@@ -1,8 +1,8 @@
-from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.types import Command
 
 from lifeos_ai.core.config import Settings
 from lifeos_ai.services.agent_graph import build_agent_graph
@@ -63,5 +63,3 @@ async def test_graph_pauses_for_approval_and_executes_only_after_resume():
     assert len(store.executed) == 1
     assert store.executed[0]["task"]["id"] == 321
 
-
-from langgraph.types import Command
