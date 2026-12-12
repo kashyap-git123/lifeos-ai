@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Activity, BrainCircuit, CalendarDays, CheckSquare, Command, LayoutDashboard, LogOut, PanelLeftClose, Sparkles, BookOpen } from "lucide-react";
+import { Activity, BrainCircuit, CalendarDays, CheckSquare, Command, LayoutDashboard, LogOut, PanelLeftClose, Sparkles, BookOpen, Brain } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "@/lib/api";
-const navigation=[{href:"/dashboard",label:"Overview",icon:LayoutDashboard},{href:"/tasks",label:"My tasks",icon:CheckSquare},{href:"/planner",label:"AI planner",icon:Sparkles},{href:"/knowledge",label:"Knowledge brain",icon:BookOpen}];
+const navigation=[{href:"/dashboard",label:"Overview",icon:LayoutDashboard},{href:"/tasks",label:"My tasks",icon:CheckSquare},{href:"/planner",label:"AI planner",icon:Sparkles},{href:"/knowledge",label:"Knowledge brain",icon:BookOpen},{href:"/memory",label:"Personal memory",icon:Brain}];
 export function AppShell({children}:{children:ReactNode}) {
  const pathname=usePathname(),router=useRouter();const [mobileOpen,setMobileOpen]=useState(false);
  async function signOut(){try{await api.logout()}catch{/* local cookie is cleared by proxy */}router.push("/login");router.refresh()}
