@@ -32,7 +32,7 @@ class KnowledgeRag:
             return KnowledgeAnswer(
                 answer="I could not find supporting information in your uploaded documents.",
                 citations=[],
-                retrieval={"vector_candidates": 0, "keyword_candidates": 0, "reranker": "rrf-plus-term-overlap"},
+                retrieval={"retrieved_chunks": 0, "retrieval_strategy": "vector+BM25+RRF", "reranker": "term-overlap"},
                 warnings=["Upload relevant documents or try a more specific question."],
             )
         context = [
@@ -78,8 +78,8 @@ class KnowledgeRag:
         return KnowledgeAnswer(
             answer=answer,
             citations=citations,
-            retrieval={"vector_candidates": len(rows), "hybrid_candidates": len(rows),
-                       "reranker": "reciprocal-rank-fusion-plus-term-overlap",
+            retrieval={"retrieved_chunks": len(rows), "retrieval_strategy": "vector+BM25+RRF",
+                       "reranker": "term-overlap",
                        "embedding_model": self.settings.embedding_model},
             warnings=warnings,
         )
