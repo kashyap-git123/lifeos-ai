@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: phase8-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python-tests:
     name: Python AI service tests
