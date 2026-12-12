@@ -10,12 +10,13 @@ from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
 from rank_bm25 import BM25Okapi
 
+from lifeos_ai.core.config import get_settings
 from lifeos_ai.schemas.knowledge import Citation
 from lifeos_ai.services.document_parser import ParsedChunk
 
 
 def database_url() -> str:
-    value = os.getenv("LIFEOS_DATABASE_URL")
+    value = get_settings().database_url or os.getenv("LIFEOS_DATABASE_URL")
     if not value:
         raise RuntimeError("LIFEOS_DATABASE_URL must be configured for the knowledge base.")
     return value
