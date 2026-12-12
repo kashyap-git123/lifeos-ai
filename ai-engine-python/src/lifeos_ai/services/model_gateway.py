@@ -78,6 +78,6 @@ class OllamaGateway:
         return ModelResult(
             content=content,
             model=str(data.get("model", self.settings.ollama_model)),
-            provider=f"ollama:{PLANNER_PROMPT_VERSION}",
+            provider="ollama",
             prompt_tokens_estimate=estimate,
         )
