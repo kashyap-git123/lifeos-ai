@@ -55,12 +55,11 @@ export default function InsightsPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => { void loadInsights(); }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+    void loadInsights();
+  }, [loadInsights]);
 
   function change(key: keyof ProductivityFeatures, value: number) {
     setFeatures(current => ({ ...current, [key]: value }));
