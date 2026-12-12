@@ -37,7 +37,7 @@ public final class DocumentUploadValidator {
         if (original == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A file name is required.");
         }
-        String name = original.replace('\\\\', '/');
+        String name = original.replace('\\', '/');
         if (name.contains("..") || name.contains("/") || !SAFE.matcher(name).matches()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The document file name is not safe.");
         }
