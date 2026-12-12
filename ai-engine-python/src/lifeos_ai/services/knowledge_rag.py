@@ -7,6 +7,7 @@ from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.knowledge import KnowledgeAnswer, KnowledgeQueryRequest
 from lifeos_ai.services.knowledge_embeddings import EmbeddingUnavailable, OllamaEmbeddings
 from lifeos_ai.services.knowledge_store import KnowledgeStore, reciprocal_rank_fusion, rerank, to_citations
+from lifeos_ai.services.observability import observe_model_call
 
 
 class AnswerUnavailable(RuntimeError):
@@ -20,7 +21,9 @@ class KnowledgeRag:
         self.embeddings = OllamaEmbeddings(settings)
 
     async def _retrieve(self, user_id: int, query: str, top_k: int) -> list[dict]:
-        vectors = await self.embeddings.embed([query])
+        with observe_model_call("rag-embedding", self.settings.embedding_model, query) as telemetry:
+            vectors = await self.embeddings.embed([query])
+            telemetry["success"] = True
         vector_rows = self.store.vector_search(user_id, vectors[0], max(top_k * 4, 20))
         keyword_rows = self.store.keyword_search(user_id, query, max(top_k * 4, 20))
         fused = reciprocal_rank_fusion(vector_rows, keyword_rows)
