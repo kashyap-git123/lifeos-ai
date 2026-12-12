@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "LifeOS AI - Phase 12 Traditional Machine Learning",
+    "description": "Authenticated Spring Boot productivity insights gateway. Set baseUrl and accessToken after login. Model results are based on synthetic data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "accessToken", "value": "REPLACE_WITH_JWT"}
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key": "token", "value": "{{accessToken}}", "type": "string"}]
+  },
+  "item": [
+    {
+      "name": "Dataset summary",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/ml/dataset"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Dataset summary is available', function () { pm.response.to.have.status(200); });", "pm.test('Dataset is explicitly synthetic', function () { pm.expect(pm.response.json().data.synthetic).to.eql(true); });"], "type": "text/javascript"}}]
+    },
+    {
+      "name": "Held-out model metrics",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/ml/metrics"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Metrics are available', function () { pm.response.to.have.status(200); });", "pm.test('Train and test split is reported', function () { const d = pm.response.json().data; pm.expect(d.trainRows + d.testRows).to.eql(d.datasetRows); });"], "type": "text/javascript"}}]
+    },
+    {
+      "name": "Predict completion and duration",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"tasksPlanned\":6,\"focusHours\":4.5,\"interruptions\":2,\"overdueTasks\":1,\"estimatedMinutes\":240,\"previousCompletionRate\":0.8}"}, "url": "{{baseUrl}}/api/v1/ml/predict"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Prediction is returned', function () { pm.response.to.have.status(200); });", "pm.test('Probability is bounded', function () { const p = pm.response.json().data.completionProbability; pm.expect(p).to.be.within(0, 1); });"], "type": "text/javascript"}}]
+    },
+    {
+      "name": "Explain prediction with SHAP",
+      "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"tasksPlanned\":6,\"focusHours\":4.5,\"interruptions\":2,\"overdueTasks\":1,\"estimatedMinutes\":240,\"previousCompletionRate\":0.8}"}, "url": "{{baseUrl}}/api/v1/ml/explain"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('SHAP explanation is returned', function () { pm.response.to.have.status(200); });", "pm.test('All ten feature impacts are present', function () { pm.expect(pm.response.json().data.shapValues).to.have.length(10); });"], "type": "text/javascript"}}]
+    },
+    {
+      "name": "Exploratory cluster profiles",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/ml/clusters"},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Cluster profiles are available', function () { pm.response.to.have.status(200); });", "pm.test('Four cluster profiles are returned', function () { pm.expect(pm.response.json().data.profiles).to.have.length(4); });"], "type": "text/javascript"}}]
+    },
+    {
+      "name": "Reject unauthenticated access",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/ml/metrics", "auth": {"type": "noauth"}},
+      "event": [{"listen": "test", "script": {"exec": ["pm.test('Unauthenticated access is rejected', function () { pm.response.to.have.status(401); });"], "type": "text/javascript"}}]
+    }
+  ]
+}
