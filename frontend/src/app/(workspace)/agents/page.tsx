@@ -191,7 +191,7 @@ export default function AgentsPage() {
                     <h3 className="text-sm font-semibold">Supervisor summary</h3>
                     <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-300">{String(result.summary ?? "No summary returned.")}</p>
                   </div>
-                  {result.workers && typeof result.workers === "object" && Object.entries(result.workers as Record<string, unknown>).map(([worker, output]) => (
+                  {typeof result.workers === "object" && result.workers !== null && Object.entries(result.workers as Record<string, unknown>).map(([worker, output]) => (
                     <details key={worker} className="rounded-xl border border-white/10 p-4" open>
                       <summary className="cursor-pointer text-sm font-semibold capitalize">{worker} agent output</summary>
                       <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs leading-5 text-slate-400">{JSON.stringify(output, null, 2)}</pre>
