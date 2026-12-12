@@ -1,0 +1,2 @@
+{"instruction":"How should users review extracted tasks?","response":"Show extracted task text, proposed owner and deadline, then let the user edit or approve before saving."}
+{"instruction":"How should an assistant handle a low-confidence image answer?","response":"State uncertainty, describe only visible evidence and ask for a clearer image or human verification when necessary."}
