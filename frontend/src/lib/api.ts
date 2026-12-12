@@ -1,7 +1,7 @@
-import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse } from "@/lib/types";
+import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer } from "@/lib/types";
 export class ApiError extends Error { constructor(message: string, public readonly status: number) { super(message); this.name = "ApiError"; } }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
- let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
+ let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{...(typeof FormData!=="undefined"&&init?.body instanceof FormData?{}:{"Content-Type":"application/json"}),...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
  if(response.status===204) return undefined as T;
  const payload=await response.json().catch(()=>null) as ApiEnvelope<T>|{message?:string;detail?:string}|null;
  if(!response.ok){const message=payload&&typeof payload==="object"&&"message" in payload&&payload.message?payload.message:payload&&typeof payload==="object"&&"detail" in payload&&payload.detail?payload.detail:"Request failed ("+response.status+").";throw new ApiError(String(message),response.status);}
@@ -22,5 +22,9 @@ export const api={
  updateTaskStatus:(id:number,status:string)=>request<Task>("/api/v1/tasks/"+id+"/status",{method:"PATCH",body:JSON.stringify({status})}),
  deleteTask:(id:number)=>request<void>("/api/v1/tasks/"+id,{method:"DELETE"}),
  interpretTask:(text:string)=>request<TaskInterpretation>("/api/v1/ai/task-interpretations",{method:"POST",body:JSON.stringify({text})}),
- createPlan:(plan:PlannerPlanRequest)=>request<PlannerPlanResponse>("/api/v1/planner/plan",{method:"POST",body:JSON.stringify(plan)})
+ createPlan:(plan:PlannerPlanRequest)=>request<PlannerPlanResponse>("/api/v1/planner/plan",{method:"POST",body:JSON.stringify(plan)}),
+ knowledgeDocuments:()=>request<KnowledgeDocument[]>("/api/v1/knowledge/documents"),
+ uploadKnowledgeDocument:(file:File)=>{const form=new FormData();form.append("file",file);return request<KnowledgeDocument>("/api/v1/knowledge/documents",{method:"POST",body:form});},
+ deleteKnowledgeDocument:(id:number)=>request<void>("/api/v1/knowledge/documents/"+id,{method:"DELETE"}),
+ askKnowledge:(query:string,multiHop:boolean)=>request<KnowledgeAnswer>("/api/v1/knowledge/query",{method:"POST",body:JSON.stringify({query,topK:6,multiHop})})
 };
