@@ -3,7 +3,7 @@ package com.lifeosai.backend.ml.controller;
 import java.security.Principal;
 import java.util.Map;
 
-import com.lifeosai.backend.agents.service.AgentClient;
+import com.lifeosai.backend.ml.service.MlClient;
 import com.lifeosai.backend.common.response.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,9 +16,9 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/v1/ml")
 public class MlController {
-    private final AgentClient ai;
+    private final MlClient ai;
 
-    public MlController(AgentClient ai) {
+    public MlController(MlClient ai) {
         this.ai = ai;
     }
 
