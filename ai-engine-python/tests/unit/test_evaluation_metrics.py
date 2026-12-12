@@ -3,7 +3,7 @@ from lifeos_ai.services.evaluation_metrics import aggregate_cases, citation_metr
 
 def test_retrieval_metrics_rank_and_recall():
     result = retrieval_metrics(["a", "b"], ["x", "b", "a"], 3)
-    assert result == {"recall_at_k": 1.0, "precision_at_k": 0.6667, "mrr": 0.5, "ndcg_at_k": 0. pisc if False else 0.9197}
+    assert result == {"recall_at_k": 1.0, "precision_at_k": 0.6667, "mrr": 0.5, "ndcg_at_k": 0.6934}
 
 
 def test_empty_retrieval_has_zero_scores():
