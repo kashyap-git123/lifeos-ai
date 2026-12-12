@@ -7,6 +7,7 @@ from lifeos_ai.core.config import Settings
 from lifeos_ai.schemas.knowledge import KnowledgeAnswer, KnowledgeQueryRequest
 from lifeos_ai.services.knowledge_embeddings import EmbeddingUnavailable, OllamaEmbeddings
 from lifeos_ai.services.knowledge_store import KnowledgeStore, reciprocal_rank_fusion, rerank, to_citations
+from lifeos_ai.services.observability import observe_model_call, record_event
 
 
 class AnswerUnavailable(RuntimeError):
@@ -20,10 +21,14 @@ class KnowledgeRag:
         self.embeddings = OllamaEmbeddings(settings)
 
     async def _retrieve(self, user_id: int, query: str, top_k: int) -> list[dict]:
-        vectors = await self.embeddings.embed([query])
+        with observe_model_call("rag-embedding", self.settings.embedding_model, query) as telemetry:
+            vectors = await self.embeddings.embed([query])
+            telemetry["success"] = True
         vector_rows = self.store.vector_search(user_id, vectors[0], max(top_k * 4, 20))
         keyword_rows = self.store.keyword_search(user_id, query, max(top_k * 4, 20))
         fused = reciprocal_rank_fusion(vector_rows, keyword_rows)
+        record_event({"kind": "retrieval", "operation": "hybrid-rag", "vector_candidates": len(vector_rows),
+                      "keyword_candidates": len(keyword_rows), "fused_candidates": len(fused), "returned_chunks": min(top_k, len(fused))})
         return rerank(query, fused, top_k)
 
     async def ask(self, user_id: int, request: KnowledgeQueryRequest) -> KnowledgeAnswer:
@@ -49,16 +54,19 @@ class KnowledgeRag:
         )
         user = json.dumps({"question": request.query, "sources": context}, ensure_ascii=False)
         try:
-            async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
-                response = await client.post(
-                    self.settings.ollama_base_url.rstrip("/") + "/api/chat",
-                    json={"model": self.settings.ollama_model, "stream": False, "format": "json",
-                          "messages": [{"role": "system", "content": system},
-                                       {"role": "user", "content": user}],
-                          "options": {"num_ctx": self.settings.ollama_num_ctx, "temperature": 0.1}},
-                )
-                response.raise_for_status()
-                raw = response.json()["message"]["content"]
+            with observe_model_call("rag-answer", self.settings.ollama_model, system + user) as telemetry:
+                async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
+                    response = await client.post(
+                        self.settings.ollama_base_url.rstrip("/") + "/api/chat",
+                        json={"model": self.settings.ollama_model, "stream": False, "format": "json",
+                              "messages": [{"role": "system", "content": system},
+                                           {"role": "user", "content": user}],
+                              "options": {"num_ctx": self.settings.ollama_num_ctx, "temperature": 0.1}},
+                    )
+                    response.raise_for_status()
+                    raw = response.json()["message"]["content"]
+                    telemetry["output_text"] = raw
+                    telemetry["success"] = True
             generated = json.loads(raw)
             if not isinstance(generated, dict):
                 raise ValueError("The answer model must return a JSON object.")
