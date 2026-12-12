@@ -5,7 +5,7 @@ def test_memory_routes_require_internal_token(client):
 
 def test_memory_routes_are_registered(client):
     from lifeos_ai.main import app
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/internal/v1/memory/conversations" in paths
     assert "/internal/v1/memory/conversations/{conversation_id}/messages" in paths
     assert "/internal/v1/memory/memories/{memory_id}" in paths
