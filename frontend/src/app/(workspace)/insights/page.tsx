@@ -58,7 +58,8 @@ export default function InsightsPage() {
   }, []);
 
   useEffect(() => {
-    void loadInsights();
+    const timer = window.setTimeout(() => { void loadInsights(); }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadInsights]);
 
   function change(key: keyof ProductivityFeatures, value: number) {
