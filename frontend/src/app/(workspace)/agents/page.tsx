@@ -185,7 +185,7 @@ export default function AgentsPage() {
                 </div>
               )}
 
-              {result && (
+              {Boolean(result) && (
                 <div className="space-y-3">
                   <div className="rounded-xl border border-white/10 p-4">
                     <h3 className="text-sm font-semibold">Supervisor summary</h3>
