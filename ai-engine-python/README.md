@@ -117,3 +117,52 @@ Internal endpoints are documented in `docs/api-design/phase-9-knowledge-api.md`.
 The labelled evaluation endpoint reports Recall@K, citation rate and human-labelled support rate. It does not autonomously prove factual correctness. The reranker is a lightweight term-overlap baseline rather than a trained cross-encoder. BM25 scans up to 10,000 chunks per user. Text-based PDFs are supported; OCR for scanned PDFs is not included. Multi-hop is experimental. Verify important claims against the returned excerpts.
 
 Run the Python test suite with `python -m pytest -q` from `ai-engine-python`. GitHub Actions also runs the live PostgreSQL/pgvector integration test, Java tests, frontend checks and a real Ollama embedding-model smoke test.
+
+
+## Phase 11 — AI Agents and Research Assistant
+
+The service now includes a LangGraph supervisor/worker workflow:
+- Supervisor routes goals to task, knowledge and research specialists.
+- Task agent uses Ollama tool/function calling to inspect the caller's tasks and propose new tasks.
+- Knowledge agent uses the existing private RAG pipeline.
+- Research agent searches private knowledge and configured MCP read-only tools.
+- A LangGraph human-approval interrupt pauses before task proposals execute. Approved runs resume from the saved PostgreSQL checkpoint; rejected proposals are not executed.
+- Agent runs, events and idempotent action records are stored in PostgreSQL.
+- Worker and action nodes use bounded retries.
+
+### Install dependencies
+
+Run the normal project setup again or install directly:
+```bash
+python -m pip install -r requirements.txt
+```
+
+### MCP configuration
+
+MCP is optional. Configure `LIFEOS_MCP_SERVERS_JSON` in `.env` with trusted Streamable HTTP servers. Each tool must be present in both `allowed_tools` and `read_only_tools` to be exposed to the research agent.
+
+```json
+[
+  {
+    "name": "internal-docs",
+    "url": "http://127.0.0.1:9000/mcp",
+    "allowed_tools": ["search_docs"],
+    "read_only_tools": ["search_docs"]
+  }
+]
+```
+
+Only read-only MCP tools are currently invoked. No MCP server is required for local task, knowledge or research agents.
+
+### Agent APIs
+
+Authenticated Java gateway:
+- `POST /api/v1/agents/runs` — start a supervisor workflow.
+- `GET /api/v1/agents/runs` — list your execution history.
+- `GET /api/v1/agents/runs/{runId}` — retrieve run details and events.
+- `POST /api/v1/agents/runs/{runId}/approval` — approve or reject proposed task actions.
+- `GET /api/v1/agents/mcp/tools` — list configured read-only MCP tools.
+
+The browser communicates with Java only. Java derives the user ID from the authenticated principal. Python internal routes require the service token. See `docs/api-design/phase-11-agents-api.md` and import `postman/LifeOS-Phase11-Agents.postman_collection.json`.
+
+Open **AI agents** in the Next.js workspace to submit a goal, select workers, inspect execution history and review approval requests.
