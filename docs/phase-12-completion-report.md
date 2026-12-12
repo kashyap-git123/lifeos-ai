@@ -34,8 +34,25 @@ All training and evaluation data are synthetic and reproducible. No private user
 
 Input validation constrains prediction requests to the ranges represented by the synthetic generator. Requests containing unknown fields (including browser-supplied user IDs) are rejected. Java authentication remains the public access boundary; Python endpoints require the internal service token.
 
-## Verification status
+## Verification results
 
-CI is the source of truth for automated validation. The workflow checks the complete Python suite and ML-focused lint, Java 21 Maven tests, and frontend TypeScript, ESLint and production build. Results and test counts are recorded here only after the workflow completes successfully.
+The Phase 12 pull-request validation completed successfully:
+- Python: **86 passed**, including PostgreSQL/pgvector integration coverage; Ruff reported all checks passed.
+- Java 21: **30 tests passed**, zero failures or errors.
+- Frontend: TypeScript typecheck, ESLint and Next.js production build all passed.
+- Earlier-phase regression workflows for Phases 7, 8, 9, 10 and 11 also passed on the same pull-request head.
 
-Local runtime checks still require the developer workstation: sign in to the running application, open `/insights`, load metrics, submit a sample prediction and inspect SHAP impacts.
+Validation run: [Phase 12 PR workflow #48983358218](https://github.com/kashyap-git123/lifeos-ai/actions/runs/48983358218).
+
+## Final workstation smoke test
+
+Automated CI cannot interact with the developer's local browser session. After pulling the merged branch and starting PostgreSQL, FastAPI, Spring Boot and Next.js:
+1. Sign in to LifeOS AI.
+2. Open `http://localhost:3000/insights`.
+3. Confirm the dataset summary, evaluation metrics and four cluster profiles load.
+4. Submit the default sample prediction.
+5. Confirm completion probability, duration and cluster are displayed.
+6. Confirm all ten SHAP feature impacts are shown.
+7. Import `ai-engine-python/postman/LifeOS-Phase12-Traditional-ML.postman_collection.json` and run the six authenticated/unauthenticated API checks.
+
+This manual workstation check remains outstanding until performed on the developer machine.
