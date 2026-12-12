@@ -40,6 +40,8 @@ The evaluator writes `artifacts/phase14-evaluation.json`; the benchmark writes `
 
 - Internal, service-token protected: `GET /internal/v1/observability/summary`
 - Internal, service-token protected: `POST /internal/v1/observability/evaluate`
+- Internal, service-token protected: `GET /internal/v1/observability/providers`
+- Internal, service-token protected: `POST /internal/v1/observability/evaluate/providers` (optional RAGAS and DeepEval)
 - Authenticated Java gateway: `GET /api/v1/observability/summary`
 - Frontend: `/evaluation`
 
