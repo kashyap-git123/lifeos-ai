@@ -23,7 +23,7 @@ cd ai-engine-python
 .\scripts\setup.ps1
 .\.venv\Scripts\Activate.ps1
 .\scripts\install-ollama.ps1
-Copy-Item .env.example .env
+
 ```
 
 macOS/Linux:
@@ -32,10 +32,10 @@ cd ai-engine-python
 bash scripts/setup.sh
 source .venv/bin/activate
 bash scripts/install-ollama.sh
-cp .env.example .env
+
 ```
 
-Set `LIFEOS_INTERNAL_API_TOKEN` to a random secret of at least 32 bytes. Use the same value in the Java environment. Never commit a real token or the local `.env` file.
+The setup script creates `.env` from `.env.example` automatically. Open that file and set `LIFEOS_INTERNAL_API_TOKEN` to a random secret of at least 32 bytes. Use the same value in the Java environment. Never commit a real token or the local `.env` file.
 
 The install scripts install Ollama if it is absent, pull the configured model, and send a real JSON-mode chat request to verify inference. The default model can be changed with `LIFEOS_OLLAMA_MODEL`.
 
