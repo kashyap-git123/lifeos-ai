@@ -80,18 +80,18 @@ Phase 8: LLM Engineering and Intelligent Planner
 [x] Evaluate planner outputs with repeatable contract metrics and documented quality limitations
 
 Phase 9: Personal Knowledge Brain and Advanced RAG
-[ ] Implement PDF, DOCX and TXT upload
-[ ] Implement document parsing
-[ ] Implement text cleaning and chunking
-[ ] Generate embeddings
-[ ] Store vectors in pgvector
-[ ] Implement semantic search
-[ ] Implement BM25 keyword search
-[ ] Implement hybrid retrieval
-[ ] Implement reranking
-[ ] Generate cited answers
-[ ] Evaluate RAG quality
-[ ] Implement multi-hop RAG experiment
+[x] Implement PDF, DOCX and TXT upload through authenticated Java API
+[x] Implement document parsing with pypdf and python-docx
+[x] Implement text cleaning and overlapping chunking
+[x] Generate local embeddings with Ollama nomic-embed-text
+[x] Store vectors in PostgreSQL pgvector with user-scoped metadata
+[x] Implement semantic cosine-similarity search
+[x] Implement BM25Okapi keyword search
+[x] Implement hybrid retrieval with reciprocal-rank fusion
+[x] Implement deterministic term-overlap reranking
+[x] Generate answers with explicit source citations and excerpts
+[x] Evaluate RAG using labelled Recall@K, citation and support metrics
+[x] Implement experimental two-pass multi-hop RAG
 
 Phase 10: Personal AI Memory
 [ ] Store conversation history
