@@ -5,7 +5,6 @@ import httpx
 
 from lifeos_ai.core.config import Settings
 from lifeos_ai.services.prompt_templates import (
-    PLANNER_PROMPT_VERSION,
     PLANNER_SYSTEM_PROMPT,
     planner_prompt,
 )
