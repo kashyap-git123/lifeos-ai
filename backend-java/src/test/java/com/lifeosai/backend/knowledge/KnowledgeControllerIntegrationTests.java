@@ -47,7 +47,7 @@ class KnowledgeControllerIntegrationTests {
 
     @Test
     void uploadsThroughAuthenticatedOwnerContext() throws Exception {
-        when(knowledge.upload(eq(ownerId), eq("notes.txt"), anyString(), any(byte[].class)))
+        when(knowledge.upload(eq(ownerId), eq("notes.txt"), any(byte[].class)))
                 .thenReturn(Map.of("id", 11, "filename", "notes.txt", "status", "READY", "chunk_count", 2));
         var file = new MockMultipartFile("file", "notes.txt", "text/plain",
                 "private project notes".getBytes());
