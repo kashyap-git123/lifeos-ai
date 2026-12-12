@@ -198,12 +198,12 @@ def build_agent_graph(settings: Settings, store: AgentStore | None = None,
     builder.add_node("supervisor", supervisor, retry_policy=RetryPolicy(max_attempts=2, retry_on=_transient_retryable))
     builder.add_node("dispatch", lambda state: {})
     builder.add_node("task_agent", task_agent, retry_policy=RetryPolicy(max_attempts=3, retry_on=_transient_retryable))
-    builder.add_node("knowledge_agent", knowledge_agent, retry_policy=RetryPolicy(max_attempts=3))
-    builder.add_node("research_agent", research_agent, retry_policy=RetryPolicy(max_attempts=3))
+    builder.add_node("knowledge_agent", knowledge_agent, retry_policy=RetryPolicy(max_attempts=3, retry_on=_transient_retryable))
+    builder.add_node("research_agent", research_agent, retry_policy=RetryPolicy(max_attempts=3, retry_on=_transient_retryable))
     builder.add_node("human_approval", approval)
     builder.add_node("execute_approved_actions", execute_approved_actions,
-                     retry_policy=RetryPolicy(max_attempts=3))
-    builder.add_node("finalize", finalize, retry_policy=RetryPolicy(max_attempts=2))
+                     retry_policy=RetryPolicy(max_attempts=3, retry_on=_transient_retryable))
+    builder.add_node("finalize", finalize, retry_policy=RetryPolicy(max_attempts=2, retry_on=_transient_retryable))
     builder.add_edge(START, "supervisor")
     builder.add_edge("supervisor", "dispatch")
     builder.add_conditional_edges("dispatch", dispatch, {
