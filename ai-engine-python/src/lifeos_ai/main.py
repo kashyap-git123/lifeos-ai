@@ -8,6 +8,7 @@ from lifeos_ai.api.routes.health import router as health_router
 from lifeos_ai.api.routes.knowledge import router as knowledge_router
 from lifeos_ai.api.routes.memory import router as memory_router
 from lifeos_ai.api.routes.ml import router as ml_router
+from lifeos_ai.api.routes.observability import router as observability_router
 from lifeos_ai.api.routes.multimodal import router as multimodal_router
 from lifeos_ai.api.routes.planner import router as planner_router
 from lifeos_ai.api.routes.task_interpretation import router as task_router
@@ -33,6 +34,7 @@ def create_app() -> FastAPI:
     app.include_router(memory_router)
     app.include_router(agents_router)
     app.include_router(ml_router)
+    app.include_router(observability_router)
     app.include_router(multimodal_router)
 
     @app.get("/", include_in_schema=False)
