@@ -125,7 +125,7 @@ def train_models() -> dict:
         stratify=classification_target,
     )
     x_train, x_test = features.iloc[train_idx], features.iloc[test_idx]
-    y_class_train, y_class_test = classification_target.iloc[train_idx], classification_target.iloc[test_idx]
+    y_class_train = classification_target.iloc[train_idx]\n    y_class_test = classification_target.iloc[test_idx]
     y_reg_train, y_reg_test = regression_target.iloc[train_idx], regression_target.iloc[test_idx]
 
     classifier = RandomForestClassifier(
@@ -163,11 +163,11 @@ def train_models() -> dict:
         },
         "regression": {
             "maeMinutes": round(float(mean_absolute_error(y_reg_test, regression_predictions)), 2),
-            "rmseMinutes": round(float(np.sqrt(mean_squared_error(y_reg_test, regression_predictions))), 2),
+            "rmseMinutes": round(\n                float(np.sqrt(mean_squared_error(y_reg_test, regression_predictions))), 2\n            ),
             "r2": round(float(r2_score(y_reg_test, regression_predictions)), 4),
         },
         "clustering": {"clusters": 4, "silhouette": round(float(silhouette), 4)},
-        "validation": "Deterministic synthetic data; stratified 80/20 held-out evaluation. Not real-user evidence.",
+        "validation": (\n            "Deterministic synthetic data; stratified 80/20 held-out evaluation. "\n            "Not real-user evidence."\n        ),
     }
     return {
         "data": frame,
@@ -215,7 +215,7 @@ def explain_productivity(payload: ProductivityFeatures) -> dict:
         "prediction": predict_productivity(payload),
         "baseMinutes": round(float(base_values[0]), 3),
         "shapValues": impacts,
-        "explanation": "Positive SHAP values increase predicted duration; negative values reduce it.",
+        "explanation": (\n            "Positive SHAP values increase predicted duration; negative values reduce it."\n        ),
     }
 
 
