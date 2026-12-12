@@ -150,60 +150,61 @@ Phase 14: AI Evaluation and Observability
 [x] Track retrieval quality
 [x] Build evaluation dashboard
 [x] Create regression tests
-
 Phase 15: Application Testing and Security
-[x] Complete Java unit tests
-[x] Complete Python unit tests
-[x] Add integration tests with Testcontainers
-[x] Add frontend tests with Playwright
-[x] Implement API rate limiting
-[x] Implement secure document access
-[x] Implement prompt injection defenses
-[x] Implement tool permission checks
-[x] Add audit logging
-[x] Perform vulnerability scanning
-[x] Perform load testing
+[ ] Complete Java unit tests
+[ ] Complete Python unit tests
+[ ] Add integration tests with Testcontainers
+[ ] Add frontend tests with Playwright
+[ ] Implement API rate limiting
+[ ] Implement secure document access
+[ ] Implement prompt injection defenses
+[ ] Implement tool permission checks
+[ ] Add audit logging
+[ ] Perform vulnerability scanning
+[ ] Perform load testing
 
 Phase 16: Docker, CI/CD and Free Deployment
-[x] Create frontend Dockerfile
-[x] Create Java Dockerfile
-[x] Create Python Dockerfile
-[x] Create Docker Compose configuration
-[x] Configure Docker networks and volumes
-[x] Configure Nginx reverse proxy
-[x] Create GitHub Actions CI pipelines
-[x] Integrate Trivy scans
-[x] Create deployment scripts
-[x] Implement backup and rollback
-[x] Configure Cloudflare Quick Tunnel
-[x] Verify public demo access
+[ ] Create frontend Dockerfile
+[ ] Create Java Dockerfile
+[ ] Create Python Dockerfile
+[ ] Create Docker Compose configuration
+[ ] Configure Docker networks and volumes
+[ ] Configure Nginx reverse proxy
+[ ] Create GitHub Actions CI pipelines
+[ ] Integrate Trivy scans
+[ ] Create deployment scripts
+[ ] Implement backup and rollback
+[ ] Configure Cloudflare Quick Tunnel
+[ ] Verify public demo access
 
 Phase 17: Microservices and Advanced DevOps
-[x] Define service boundaries
-[x] Extract a selected service
-[x] Implement service-to-service communication
-[x] Experiment with Kafka
-[x] Implement idempotency and retries
-[x] Implement circuit breakers
-[x] Explore database-per-service
-[x] Implement distributed tracing
-[x] Run Kubernetes with Kind or Minikube
-[x] Create Helm charts
-[x] Experiment with OpenTofu
-[x] Explore GitOps with Argo CD
+[ ] Define service boundaries
+[ ] Extract a selected service
+[ ] Implement service-to-service communication
+[ ] Experiment with Kafka
+[ ] Implement idempotency and retries
+[ ] Implement circuit breakers
+[ ] Explore database-per-service
+[ ] Implement distributed tracing
+[ ] Run Kubernetes with Kind or Minikube
+[ ] Create Helm charts
+[ ] Experiment with OpenTofu
+[ ] Explore GitOps with Argo CD
 
 Phase 18: Portfolio and Interview Preparation
-[x] Finalize GitHub README
-[x] Publish architecture diagrams
-[x] Document APIs and database design
-[x] Document architecture decisions
-[x] Create deployment guide
-[x] Create AI evaluation benchmark report
-[x] Capture application screenshots
-[x] Record project demo video
-[x] Write resume project description
-[x] Prepare Java and system design questions
-[x] Prepare AI engineering interview explanations
+[ ] Finalize GitHub README
+[ ] Publish architecture diagrams
+[ ] Document APIs and database design
+[ ] Document architecture decisions
+[ ] Create deployment guide
+[ ] Create AI evaluation benchmark report
+[ ] Capture application screenshots
+[ ] Record project demo video
+[ ] Write resume project description
+[ ] Prepare Java and system design questions
+[ ] Prepare AI engineering interview explanations
 
 Overall: 103/171 tasks completed (60.23%; Phases 7–12 implementation complete. Phase 12 PR validation passed: 86 Python tests including PostgreSQL/pgvector integration, Ruff, 30 Java tests, frontend typecheck/lint/production build; regression workflows for Phases 7–11 passed. Phase 12 local /insights browser and Postman smoke tests remain on the development workstation; Phase 4 Postman verification remains pending).
-\n\nPhase 14 implementation note: evaluation datasets and deterministic metrics, agent regression coverage, optional RAGAS/DeepEval adapters, optional Langfuse tracing, latency/token telemetry, Ollama model benchmark utility, retrieval-quality metrics, authenticated dashboard, and CI regression workflow are implemented on branch phase-14-ai-evaluation-observability. CI validation is pending PR execution.\n
+
+
+Phase 14 implementation note: evaluation datasets and deterministic metrics, agent regression coverage, optional RAGAS/DeepEval adapters, optional Langfuse tracing, latency/token telemetry, Ollama model benchmark utility, retrieval-quality metrics, authenticated dashboard, and CI regression workflow are implemented on branch phase-14-ai-evaluation-observability. CI validation is pending PR execution.
