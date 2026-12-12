@@ -1,4 +1,4 @@
-import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer } from "@/lib/types";
+import type { ApiEnvelope, AuthSession, BackendHealth, PageResponse, Task, TaskInterpretation, UserSummary, PlannerPlanRequest, PlannerPlanResponse, KnowledgeDocument, KnowledgeAnswer, Conversation, ChatMessage, Memory } from "@/lib/types";
 export class ApiError extends Error { constructor(message: string, public readonly status: number) { super(message); this.name = "ApiError"; } }
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
  let response:Response; try { response=await fetch(path,{...init,credentials:"same-origin",cache:"no-store",headers:{...(typeof FormData!=="undefined"&&init?.body instanceof FormData?{}:{"Content-Type":"application/json"}),...init?.headers}}); } catch { throw new ApiError("The application server could not be reached.",0); }
@@ -26,5 +26,15 @@ export const api={
  knowledgeDocuments:()=>request<KnowledgeDocument[]>("/api/v1/knowledge/documents"),
  uploadKnowledgeDocument:(file:File)=>{const form=new FormData();form.append("file",file);return request<KnowledgeDocument>("/api/v1/knowledge/documents",{method:"POST",body:form});},
  deleteKnowledgeDocument:(id:number)=>request<void>("/api/v1/knowledge/documents/"+id,{method:"DELETE"}),
- askKnowledge:(query:string,multiHop:boolean)=>request<KnowledgeAnswer>("/api/v1/knowledge/query",{method:"POST",body:JSON.stringify({query,topK:6,multiHop})})
+ askKnowledge:(query:string,multiHop:boolean)=>request<KnowledgeAnswer>("/api/v1/knowledge/query",{method:"POST",body:JSON.stringify({query,topK:6,multiHop})}),
+ listConversations:()=>request<Conversation[]>("/api/v1/memory/conversations"),
+ createConversation:(title:string)=>request<Conversation>("/api/v1/memory/conversations",{method:"POST",body:JSON.stringify({title})}),
+ conversationMessages:(id:number)=>request<ChatMessage[]>("/api/v1/memory/conversations/"+id+"/messages"),
+ sendMemoryMessage:(id:number,content:string)=>request<ChatMessage[]>("/api/v1/memory/conversations/"+id+"/messages",{method:"POST",body:JSON.stringify({content})}),
+ deleteConversation:(id:number)=>request<void>("/api/v1/memory/conversations/"+id,{method:"DELETE"}),
+ listMemories:()=>request<Memory[]>("/api/v1/memory/memories"),
+ createMemory:(content:string,memory_type:Memory["memory_type"],category:string)=>request<Memory>("/api/v1/memory/memories",{method:"POST",body:JSON.stringify({content,memory_type,category,confidence:1})}),
+ searchMemories:(query:string)=>request<{memories:Memory[]}>("/api/v1/memory/memories/search",{method:"POST",body:JSON.stringify({query,limit:8})}),
+ updateMemory:(id:number,changes:Partial<Pick<Memory,"content"|"memory_type"|"category"|"confidence"|"active">>)=>request<Memory>("/api/v1/memory/memories/"+id,{method:"PATCH",body:JSON.stringify(changes)}),
+ deleteMemory:(id:number)=>request<void>("/api/v1/memory/memories/"+id,{method:"DELETE"})
 };

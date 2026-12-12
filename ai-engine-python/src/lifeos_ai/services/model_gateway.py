@@ -83,3 +83,32 @@ class OllamaGateway:
             provider="ollama",
             prompt_tokens_estimate=estimate,
         )
+
+
+def chat_json(prompt: str, system: str = "") -> dict:
+    """Synchronous local Ollama JSON-mode helper used by memory extraction and replies."""
+    import json
+    import httpx
+    from lifeos_ai.core.config import get_settings
+
+    settings = get_settings()
+    body = {
+        "model": settings.ollama_model,
+        "stream": False,
+        "format": "json",
+        "messages": ([{"role": "system", "content": system}] if system else [])
+                   + [{"role": "user", "content": prompt}],
+        "options": {"num_ctx": settings.ollama_num_ctx, "temperature": 0.2},
+    }
+    try:
+        with httpx.Client(timeout=settings.ollama_timeout_seconds) as client:
+            response = client.post(settings.ollama_base_url.rstrip("/") + "/api/chat", json=body)
+            response.raise_for_status()
+            payload = response.json()
+        raw = payload.get("message", {}).get("content", "")
+        result = json.loads(raw)
+        if not isinstance(result, dict):
+            raise ValueError("Expected a JSON object.")
+        return result
+    except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+        raise ModelUnavailable("Local Ollama JSON-mode inference is unavailable or invalid.") from exc
