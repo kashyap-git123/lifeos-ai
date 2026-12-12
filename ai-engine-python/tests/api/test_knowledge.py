@@ -14,9 +14,9 @@ def test_knowledge_evaluation_reports_recall_citation_and_support(client):
         headers={"X-Internal-Service-Token": "test-internal-token"},
         json={"cases": [
             {"query": "What is RAG?", "expected_document_ids": [1, 2],
-             "retrieved_document_ids": [1], "answerHasCitations": True, "answerSupported": True},
+             "retrieved_document_ids": [1], "answer_has_citations": True, "answer_supported": True},
             {"query": "How does BM25 work?", "expected_document_ids": [3],
-             "retrieved_document_ids": [3], "answerHasCitations": False, "answerSupported": False},
+             "retrieved_document_ids": [3], "answer_has_citations": False, "answer_supported": False},
         ]},
     )
     assert response.status_code == 200
