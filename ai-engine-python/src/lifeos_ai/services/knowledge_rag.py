@@ -52,16 +52,19 @@ class KnowledgeRag:
         )
         user = json.dumps({"question": request.query, "sources": context}, ensure_ascii=False)
         try:
-            async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
-                response = await client.post(
-                    self.settings.ollama_base_url.rstrip("/") + "/api/chat",
-                    json={"model": self.settings.ollama_model, "stream": False, "format": "json",
-                          "messages": [{"role": "system", "content": system},
-                                       {"role": "user", "content": user}],
-                          "options": {"num_ctx": self.settings.ollama_num_ctx, "temperature": 0.1}},
-                )
-                response.raise_for_status()
-                raw = response.json()["message"]["content"]
+            with observe_model_call("rag-answer", self.settings.ollama_model, system + user) as telemetry:
+                async with httpx.AsyncClient(timeout=self.settings.ollama_timeout_seconds) as client:
+                    response = await client.post(
+                        self.settings.ollama_base_url.rstrip("/") + "/api/chat",
+                        json={"model": self.settings.ollama_model, "stream": False, "format": "json",
+                              "messages": [{"role": "system", "content": system},
+                                           {"role": "user", "content": user}],
+                              "options": {"num_ctx": self.settings.ollama_num_ctx, "temperature": 0.1}},
+                    )
+                    response.raise_for_status()
+                    raw = response.json()["message"]["content"]
+                    telemetry["output_text"] = raw
+                    telemetry["success"] = True
             generated = json.loads(raw)
             if not isinstance(generated, dict):
                 raise ValueError("The answer model must return a JSON object.")
