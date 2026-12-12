@@ -47,9 +47,9 @@ def test_gateway_posts_json_mode_and_returns_model_metadata(monkeypatch):
 
 
 def test_gateway_rejects_prompt_over_context_budget():
-    settings = Settings(ollama_num_ctx=1)
+    settings = Settings(ollama_num_ctx=512)
     with pytest.raises(ModelOutputError, match="context budget"):
-        asyncio.run(OllamaGateway(settings).generate_planner_json({"text": "A long enough prompt"}))
+        asyncio.run(OllamaGateway(settings).generate_planner_json({"text": "A" * 3000}))
 
 
 def test_gateway_reports_connection_failure(monkeypatch):
