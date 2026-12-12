@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "LifeOS AI - Phase 10 Personal Memory",
+    "description": "Authenticated Spring Boot gateway collection for conversations and personal memories. Set baseUrl and accessToken after login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "accessToken", "value": "REPLACE_WITH_JWT"},
+    {"key": "conversationId", "value": "1"},
+    {"key": "memoryId", "value": "1"}
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{"key": "token", "value": "{{accessToken}}", "type": "string"}]
+  },
+  "item": [
+    {"name": "Create conversation", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"title\":\"My first memory chat\"}"}, "url": "{{baseUrl}}/api/v1/memory/conversations"}},
+    {"name": "List conversations", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/memory/conversations"}},
+    {"name": "Read conversation messages", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/memory/conversations/{{conversationId}}/messages"}},
+    {"name": "Send a message and trigger memory extraction", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"content\":\"I prefer concise explanations with practical examples. Please remember this preference.\"}"}, "url": "{{baseUrl}}/api/v1/memory/conversations/{{conversationId}}/messages"}},
+    {"name": "List saved memories", "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/memory/memories"}},
+    {"name": "Search memories", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"query\":\"What explanation style do I prefer?\",\"limit\":8}"}, "url": "{{baseUrl}}/api/v1/memory/memories/search"}},
+    {"name": "Create memory manually", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"content\":\"I am building LifeOS AI with Java and Python.\",\"memory_type\":\"SEMANTIC\",\"category\":\"project\",\"confidence\":1}"}, "url": "{{baseUrl}}/api/v1/memory/memories"}},
+    {"name": "Update memory", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"content\":\"I am building LifeOS AI using Java 21 and Python.\",\"category\":\"project\"}"}, "url": "{{baseUrl}}/api/v1/memory/memories/{{memoryId}}"}},
+    {"name": "Delete memory", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/v1/memory/memories/{{memoryId}}"}},
+    {"name": "Delete conversation and linked history", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/v1/memory/conversations/{{conversationId}}"}}
+  ]
+}
