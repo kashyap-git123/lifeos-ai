@@ -31,7 +31,7 @@ async function proxy(request: NextRequest, context: RouteContext) {
     responseHeaders.set("Cache-Control", "no-store");
     const accessToken = loginPayload?.data?.accessToken;
     if (typeof accessToken === "string" && accessToken.length > 0 && loginPayload?.data) {
-      const { accessToken: _token, ...safeData } = loginPayload.data;
+      const safeData = { ...loginPayload.data };\n      delete safeData.accessToken;
       const expires = loginPayload.data.expiresIn;
       const seconds = typeof expires === "number" && Number.isFinite(expires) ? expires : 900;
       const response = NextResponse.json({ ...loginPayload, data: safeData }, { status: upstream.status, headers: responseHeaders });
