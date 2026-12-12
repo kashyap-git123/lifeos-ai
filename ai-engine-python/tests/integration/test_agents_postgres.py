@@ -42,3 +42,42 @@ def test_agent_runs_are_user_scoped_and_approved_actions_are_idempotent():
     finally:
         with connection() as conn:
             conn.execute("DELETE FROM users WHERE id = ANY(%s)", (user_ids,))
+
+
+@pytest.mark.asyncio
+async def test_langgraph_postgres_checkpoint_survives_connection_reopen():
+    import os
+    from typing import TypedDict
+
+    from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+    from langgraph.graph import END, START, StateGraph
+    from langgraph.types import Command, interrupt
+
+    os.environ.setdefault("LANGGRAPH_STRICT_MSGPACK", "true")
+
+    class State(TypedDict, total=False):
+        prompt: str
+        approved: bool
+
+    def approval_node(state):
+        decision = interrupt({"message": "Approve persisted checkpoint test"})
+        return {"approved": bool(decision.get("approved"))}
+
+    builder = StateGraph(State)
+    builder.add_node("approval", approval_node)
+    builder.add_edge(START, "approval")
+    builder.add_edge("approval", END)
+    config = {"configurable": {"thread_id": str(uuid4())}}
+
+    async with AsyncPostgresSaver.from_conn_string(os.environ["LIFEOS_DATABASE_URL"]) as saver:
+        await saver.setup()
+        graph = builder.compile(checkpointer=saver)
+        paused = await graph.ainvoke({"prompt": "pause before approval"}, config)
+        assert paused.get("__interrupt__")
+
+    # A fresh connection and compiled graph resume the persisted checkpoint.
+    async with AsyncPostgresSaver.from_conn_string(os.environ["LIFEOS_DATABASE_URL"]) as saver:
+        await saver.setup()
+        graph = builder.compile(checkpointer=saver)
+        resumed = await graph.ainvoke(Command(resume={"approved": True}), config)
+        assert resumed["approved"] is True
