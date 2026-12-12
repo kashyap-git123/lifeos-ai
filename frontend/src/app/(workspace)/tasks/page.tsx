@@ -4,7 +4,14 @@ const priorities:TaskPriority[]=["LOW","MEDIUM","HIGH","URGENT"];const statuses:
 export default function TasksPage(){
  const [tasks,setTasks]=useState<Task[]>([]),[page,setPage]=useState(0),[totalPages,setTotalPages]=useState(0),[status,setStatus]=useState(""),[priority,setPriority]=useState(""),[message,setMessage]=useState("Loading tasks…"),[loading,setLoading]=useState(true),[title,setTitle]=useState(""),[description,setDescription]=useState(""),[newPriority,setNewPriority]=useState<TaskPriority>("MEDIUM"),[dueAt,setDueAt]=useState(""),[saving,setSaving]=useState(false);
  const load=useCallback(async()=>{try{const p=await api.tasks({page,size:10,status,priority});setTasks(p.content);setTotalPages(p.totalPages);setMessage(p.content.length?"":"No tasks match these filters.")}catch(e){setMessage(e instanceof ApiError&&e.status===401?"Please sign in to manage your private tasks.":e instanceof Error?e.message:"Could not load tasks.")}finally{setLoading(false)}},[page,status,priority]);
- useEffect(()=>{void load()},[load]);
+ useEffect(()=>{
+  let cancelled=false;
+  api.tasks({page,size:10,status,priority})
+   .then(p=>{if(cancelled)return;setTasks(p.content);setTotalPages(p.totalPages);setMessage(p.content.length?"":"No tasks match these filters.")})
+   .catch(e=>{if(cancelled)return;setMessage(e instanceof ApiError&&e.status===401?"Please sign in to manage your private tasks.":e instanceof Error?e.message:"Could not load tasks.")})
+   .finally(()=>{if(!cancelled)setLoading(false)});
+  return()=>{cancelled=true};
+ },[page,status,priority]);
  async function create(e:React.FormEvent){e.preventDefault();setSaving(true);try{await api.createTask({title,description,priority:newPriority,dueAt:dueAt?new Date(dueAt).toISOString():null});setTitle("");setDescription("");setDueAt("");setPage(0);setLoading(true);if(page===0)void load()}catch(e){setMessage(e instanceof Error?e.message:"Could not create task.")}finally{setSaving(false)}}
  async function changeStatus(task:Task,next:TaskStatus){try{await api.updateTaskStatus(task.id,next);setLoading(true);await load()}catch(e){setMessage(e instanceof Error?e.message:"Could not update task.")}}
  async function remove(id:number){if(!window.confirm("Delete this task permanently?"))return;try{await api.deleteTask(id);setLoading(true);await load()}catch(e){setMessage(e instanceof Error?e.message:"Could not delete task.")}}
